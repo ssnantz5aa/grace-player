@@ -1230,8 +1230,8 @@ function restoreDefaults(){
    유튜브 플레이어
    ============================================================ */
 const yt = {
-  player: null, apiLoading: false, apiError: false, ready: false,
-  pendingItem: null, wantPlay: false, playing: false, started: false, ended: false, currentIsPlaylist: false
+  player: null, apiLoading: false, apiError: false, ready: false, creating: false,
+  pendingItem: null, wantPlay: false, playing: false, started: false, ended: false, currentIsPlaylist: false, loadedKey: null
 };
 let shufflePlayed = {};
 let shuffleHistory = [];
@@ -1251,7 +1251,7 @@ function loadApi(){
 }
 window.onYouTubeIframeAPIReady = function(){
   yt.apiLoading = false;
-  if (yt.pendingItem) { const it = yt.pendingItem; yt.pendingItem = null; createPlayerFor(it); }
+  initPlayer();
 };
 
 function showCover(title, sub){
@@ -1261,40 +1261,55 @@ function showCover(title, sub){
 }
 function hideCover(){ el.playerCover.classList.add('hidden'); }
 
-function createPlayerFor(item){
-  hideCover();
+/* 플레이어를 미리 만들어 둔다 — 첫 항목을 눌렀을 때 바로 재생되도록 */
+function initPlayer(){
+  if (yt.player || yt.creating) return;
+  if (!(window.YT && window.YT.Player)) return;
+  yt.creating = true;
   const vars = {
     playsinline: 1, controls: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, fs: 1, enablejsapi: 1,
-    autoplay: 1, origin: window.location.origin
+    origin: window.location.origin
   };
-  if (item.type === 'playlist') { vars.list = item.id; vars.listType = 'playlist'; }
   try {
     yt.player = new YT.Player('ytPlayer', {
-      videoId: item.type === 'video' ? item.id : undefined,
       playerVars: vars,
       events: {
         onReady: function(){
-          yt.ready = true;
+          yt.ready = true; yt.creating = false;
+          applySpeed();
           if (yt.pendingItem) {
-            // 플레이어가 준비되기 전에 다른 항목을 눌렀으면 그 항목을 불러온다
+            // 플레이어가 준비되기 전에 누른 항목이 있으면 그 항목을 불러온다
             const it = yt.pendingItem; yt.pendingItem = null;
-            try {
-              if (it.type === 'playlist') yt.player.loadPlaylist({ list: it.id, listType:'playlist', index: 0, startSeconds: 0 });
-              else yt.player.loadVideoById({ videoId: it.id });
-            } catch(e){}
+            loadIntoPlayer(it);
           } else if (yt.wantPlay) {
             yt.wantPlay = false; try { yt.player.playVideo(); } catch(e){}
           }
-          applySpeed();
         },
         onStateChange: onPlayerState,
         onError: onPlayerError
       }
     });
   } catch(e) {
+    yt.creating = false;
     console.warn('플레이어를 만들지 못했어요', e);
     toast('유튜브 플레이어를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.');
   }
+}
+
+function loadIntoPlayer(item){
+  if (!yt.player || !yt.ready) return;
+  hideCover();
+  yt.loadedKey = item.key;
+  yt.currentIsPlaylist = item.type === 'playlist';
+  try {
+    if (item.type === 'playlist') {
+      yt.player.loadPlaylist({ list: item.id, listType:'playlist', index: 0, startSeconds: 0 });
+      // loadPlaylist 는 대기 상태로만 두는 경우가 있어 곧바로 재생을 요청한다
+      try { yt.player.playVideo(); } catch(e){}
+    } else {
+      yt.player.loadVideoById({ videoId: item.id });
+    }
+  } catch(e) { console.warn(e); }
 }
 
 const YT_STATE = { ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5 };
@@ -1321,7 +1336,11 @@ function onPlayerState(e){
     handleEnded();
     renderList();
   } else if (st === YT_STATE.CUED) {
-    // 대기
+    // 자동 재생이 막혀 대기만 걸린 상태 — 재생 버튼을 눌러 시작할 수 있게 표시
+    yt.playing = false;
+    updatePlayButton('paused');
+    syncNowPlayingFromPlayer();
+    renderList();
   }
 }
 function onPlayerError(e){
@@ -1366,27 +1385,12 @@ function playItem(item, opts){
   save();
   yt.currentIsPlaylist = item.type === 'playlist';
   updatePlayButton('loading');
-  if (!yt.player) {
-    if (window.YT && window.YT.Player) {
-      createPlayerFor(item);
-    } else {
-      yt.pendingItem = item;
-      loadApi();
-      showCover('플레이어를 준비하고 있어요…', '잠시만 기다려 주세요');
-      updatePlayButton('loading');
-    }
-  } else if (yt.ready) {
-    hideCover();
-    try {
-      if (item.type === 'playlist') {
-        yt.player.loadPlaylist({ list: item.id, listType:'playlist', index: 0, startSeconds: 0 });
-      } else {
-        yt.player.loadVideoById({ videoId: item.id });
-      }
-    } catch(e) { console.warn(e); }
+  if (yt.player && yt.ready) {
+    loadIntoPlayer(item);
   } else {
-    // 플레이어가 아직 준비 중이면 준비되면 재생
     yt.pendingItem = item;
+    if (!yt.player && window.YT && window.YT.Player && !yt.creating) initPlayer();
+    else loadApi();
   }
   setNowPlaying(item.title, metaFor(item), false);
   setMediaSession(item.title, item.channel || '말씀 · 찬양 플레이어', thumbFor(item));
@@ -1394,14 +1398,15 @@ function playItem(item, opts){
 }
 function togglePlay(){
   const item = findItem(state.currentKey);
-  if (!yt.player) {
-    if (item) { playItem(item); return; }
+  if (!item) {
     const pool = visibleList().length ? visibleList() : state.items;
     if (pool.length) { playItem(pool[0]); return; }
     toast('먼저 링크를 추가해 주세요'); return;
   }
-  if (yt.pendingItem) { yt.wantPlay = true; return; }
-  if (!yt.ready) { yt.wantPlay = true; return; }
+  // 아직 이 항목이 플레이어에 올라가지 않았으면 불러와서 재생
+  if (!yt.player || !yt.ready || yt.pendingItem || yt.loadedKey !== item.key) {
+    playItem(item); return;
+  }
   if (yt.playing) { try { yt.player.pauseVideo(); } catch(e){} }
   else {
     if (yt.ended) { yt.ended = false; try { yt.player.seekTo(0, true); } catch(e){} }
@@ -1410,7 +1415,7 @@ function togglePlay(){
 }
 function stopPlayback(){
   if (yt.player && yt.ready) { try { yt.player.stopVideo(); } catch(e){} }
-  yt.pendingItem = null; yt.playing = false; yt.started = false; yt.ended = false;
+  yt.pendingItem = null; yt.playing = false; yt.started = false; yt.ended = false; yt.loadedKey = null;
   updatePlayButton('idle');
   resetNowPlaying();
   showCover();
