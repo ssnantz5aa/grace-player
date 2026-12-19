@@ -1,5 +1,5 @@
 /* 말씀 · 찬양 플레이어 — 앱 껍데기 오프라인 캐시 (네트워크 우선) */
-const CACHE = 'grace-player-v1';
+const CACHE = 'grace-player-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
