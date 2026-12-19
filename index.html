@@ -1191,7 +1191,7 @@ const el = {
   listEditSheet: $('listEditSheet'), listEditTitle: $('listEditTitle'), listNameInput: $('listNameInput'), listEditSaveBtn: $('listEditSaveBtn'),
   listPickerSheet: $('listPickerSheet'), listPickerItem: $('listPickerItem'), listPickerNote: $('listPickerNote'), listPickerOpts: $('listPickerOpts'), listPickerNewBtn: $('listPickerNewBtn'),
   queueSheet: $('queueSheet'), queueLabel: $('queueLabel'), queueList: $('queueList'),
-  npSheet: $('npSheet'), npCloseBtn: $('npCloseBtn'), npModeAudio: $('npModeAudio'), npModeVideo: $('npModeVideo'),
+  npSheet: $('npSheet'), npDialog: document.querySelector('#npSheet .np-sheet'), npCloseBtn: $('npCloseBtn'), npModeAudio: $('npModeAudio'), npModeVideo: $('npModeVideo'),
   npVideoSlot: $('npVideoSlot'), npArtImg: $('npArtImg'), npBigTitle: $('npBigTitle'), npBigMeta: $('npBigMeta'),
   npProgress: $('npProgress'), npProgressFill: $('npProgressFill'), npCurTime: $('npCurTime'), npDurTime: $('npDurTime'),
   npBack15: $('npBack15'), npPrev: $('npPrev'), npPlayBtn: $('npPlayBtn'), npPlayUse: $('npPlayUse'), npNext: $('npNext'), npFwd15: $('npFwd15'),
@@ -1781,6 +1781,7 @@ function submitListEdit(){
   closeSheet(el.listEditSheet);
   if (listEditCtx.onCreated) {
     const cb = listEditCtx.onCreated; listEditCtx.onCreated = null;
+    renderTabs();
     cb(list);
   } else {
     ui.tab = 'list:' + list.id;
@@ -2001,6 +2002,7 @@ function pauseYouTubeForLocal(){
 function playLocalItem(item){
   const token = ++local.loadToken;
   pauseYouTubeForLocal();
+  showLocalCover(item);
   updatePlayButton('loading');
   const a = local.el;
   if (!a) { updatePlayButton('paused'); return; }
@@ -2175,8 +2177,17 @@ window.onYouTubeIframeAPIReady = function(){
 };
 
 function showCover(title, sub){
+  const img = el.playerCover.querySelector('.cover-art img');
+  if (img) img.src = 'icon.svg';
   el.coverTitle.textContent = title || '말씀이나 찬양을 선택해 주세요';
   el.coverSub.textContent = sub || '목록에서 누르면 바로 재생돼요';
+  el.playerCover.classList.remove('hidden');
+}
+function showLocalCover(item, sub){
+  const img = el.playerCover.querySelector('.cover-art img');
+  if (img) img.src = localCoverFor(item);
+  el.coverTitle.textContent = item.title;
+  el.coverSub.textContent = sub || metaFor(item);
   el.playerCover.classList.remove('hidden');
 }
 function hideCover(){ el.playerCover.classList.add('hidden'); }
@@ -2301,6 +2312,7 @@ function setNowPlaying(title, meta, idle){
   el.npBigTitle.textContent = title;
   el.npBigMeta.textContent = meta || '';
   el.npBigTitle.classList.toggle('idle', !!idle);
+  renderMiniBar();
   renderNowArt();
 }
 function resetNowPlaying(){
@@ -2614,8 +2626,8 @@ function bindSeekBar(bar){
 /* ---------- 지금 재생 중: 전체 화면 시트 ---------- */
 function syncModeUI(){
   const audio = state.settings.audioMode !== false;
-  el.npSheet.classList.toggle('mode-audio', audio);
-  el.npSheet.classList.toggle('mode-video', !audio);
+  el.npDialog.classList.toggle('mode-audio', audio);
+  el.npDialog.classList.toggle('mode-video', !audio);
   el.npModeAudio.classList.toggle('on', audio);
   el.npModeVideo.classList.toggle('on', !audio);
   el.npModeAudio.setAttribute('aria-pressed', String(audio));
@@ -2709,7 +2721,7 @@ function updatePlayButton(mode){
     pair[1].setAttribute('aria-label', label);
     pair[1].title = label;
   });
-  el.npSheet.classList.toggle('playing', playing);
+  el.npDialog.classList.toggle('playing', playing);
   renderMiniBar();
 }
 function updateProgress(cur, dur){
@@ -3232,7 +3244,8 @@ function init(){
   if (cur) {
     // 이전에 듣던 항목이 있으면 표시만 해 둔다 (자동 재생은 iOS 정책상 하지 않음)
     setNowPlaying(cur.title, metaFor(cur) + ' · 아래 재생 버튼을 눌러 이어 들을 수 있어요', false);
-    showCover('이어서 들을까요?', '재생 버튼을 누르면 이어서 재생돼요');
+    if (cur.type === 'local') showLocalCover(cur, '재생 버튼을 누르면 이어서 재생돼요');
+    else showCover('이어서 들을까요?', '재생 버튼을 누르면 이어서 재생돼요');
   } else {
     resetNowPlaying();
   }
