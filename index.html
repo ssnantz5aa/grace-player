@@ -2326,6 +2326,8 @@ function playItem(item, opts){
   yt.currentIsPlaylist = item.type === 'playlist';
   updatePlayButton('loading');
   if (item.type === 'local') {
+    if (state.settings.audioMode === false) { state.settings.audioMode = true; save(); }
+    syncModeUI();
     setNowPlaying(item.title, metaFor(item), false);
     setMediaSession(item.title, '내 파일 · 말씀 · 찬양 플레이어', new URL('icon.svg', window.location.href).href);
     if (npOpen) applyPlayerLayer();
@@ -2684,6 +2686,10 @@ function closeNowPlaying(){
 function setAudioMode(audio){
   audio = !!audio;
   if ((state.settings.audioMode !== false) === audio) return;
+  if (!audio) {
+    const cur = findItem(state.currentKey);
+    if (cur && cur.type === 'local') { toast('내 파일은 영상이 없어 오디오로만 재생돼요', { ms: 1800 }); return; }
+  }
   state.settings.audioMode = audio;
   save();
   syncModeUI();
