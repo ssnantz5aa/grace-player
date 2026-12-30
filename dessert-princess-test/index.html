@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFE3EC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍓</text></svg>">
+<meta name="description" content="나는 어떤 달콤한 공주일까? 1분 컷 디저트 공주 성격 테스트 · 결과 이미지 저장 가능">
+<title>🍓 디저트 공주 성격 테스트</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나의 디저트 공주 성격 테스트">
+<meta property="og:title" content="🍓 나의 디저트 공주 성격 테스트">
+<meta property="og:description" content="나는 어떤 달콤한 공주일까? 1분 컷 성격 테스트 · 결과 이미지 저장 가능">
+<meta property="og:url" content="https://ssnantz5aa.github.io/dessert-princess-test/">
+<meta property="og:image" content="https://ssnantz5aa.github.io/dessert-princess-test/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🍓 나의 디저트 공주 성격 테스트">
+<meta name="twitter:description" content="나는 어떤 달콤한 공주일까? 1분 컷 성격 테스트">
+<meta name="twitter:image" content="https://ssnantz5aa.github.io/dessert-princess-test/cover.jpg">
+<link rel="canonical" href="https://ssnantz5aa.github.io/dessert-princess-test/">
+<style>
+/* =============================================================
+   own-look — 나의 디저트 공주 성격 테스트
+   이 페이지는 무엇일 수 있나 (서로 다른 재질·색 셋):
+   1) 핑크 체크 식탁보 위에 놓인 딸기 생크림 케이크 한 조각
+   2) 작은 파티세리의 유리 돔 쇼케이스 — 레이스 도일리 접시 위에 놓인 디저트
+   3) 반짝이 스티커로 가득 찬 20대의 데코 다이어리
+   고른 것: 2번, 파티세리 쇼케이스.
+   바탕은 딸기우유(#FFE3EC)에 흰 도트가 박힌 쇼케이스 안이고,
+   모든 내용은 크림색 도일리 카드(#FFFCF8) 위에 놓인다.
+   카드 테두리는 레이스 물결 대신 둥글고 두툼한 크림 가장자리,
+   주요 버튼은 마카롱처럼 아래로 통통하게 쌓인 딸기 핑크,
+   글자는 코코아 브라운(#4A2E35), 제목·강조는 둥근 Jua와 Gaegu.
+   화면 밖(PC)은 핑크 체크 식탁보 위에 놓인 쇼케이스 프레임.
+   ============================================================= */
+:root{
+  color-scheme: light dark;
+  --bg:#FFE3EC;
+  --bg-deep:#FFD0DF;
+  --card:#FFFCF8;
+  --card-2:#FFF4F8;
+  --card-edge:#FFFFFF;
+  --ink:#4A2E35;
+  --ink-2:#77565F;
+  --accent:#E8477A;
+  --accent-text:#C4275A;
+  --line:#F6C4D3;
+  --page:#F2A7BF;
+  --shadow:0 14px 30px rgba(175,85,115,.16);
+  --btn-grad:linear-gradient(180deg,#DE3C70 0%,#BC2857 100%);
+  --btn-shadow:#8F1C43;
+  --hl:#FFC9D9;
+  /* 유형별 (라이트) */
+  --f-bg:#FFF0F5;
+}
+#scr-result[data-type="EF"]{ --t-bg:#FFE3EA; --t-accent:#C4275A; --t-soft:#FFB3C7; --t-chip:#FFD6E2; }
+#scr-result[data-type="ET"]{ --t-bg:#FFF4D1; --t-accent:#9A5C00; --t-soft:#FFE08A; --t-chip:#FFEBB0; }
+#scr-result[data-type="IF"]{ --t-bg:#FFE6DD; --t-accent:#A64A22; --t-soft:#FFC2AE; --t-chip:#FFD5C7; }
+#scr-result[data-type="IT"]{ --t-bg:#EBE6FF; --t-accent:#5B4BC4; --t-soft:#C9BFFF; --t-chip:#DCD5FF; }
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#2B1B22;
+    --bg-deep:#36222B;
+    --card:#402A32;
+    --card-2:#4A3039;
+    --card-edge:#5A3C47;
+    --ink:#FFF1F4;
+    --ink-2:#E0C2CB;
+    --accent:#FF8CAE;
+    --accent-text:#FF9DBB;
+    --line:#684453;
+    --page:#1E1217;
+    --shadow:0 14px 30px rgba(0,0,0,.35);
+    --btn-grad:linear-gradient(180deg,#E84A79 0%,#C22A5C 100%);
+    --btn-shadow:#6E1734;
+    --hl:#6B3447;
+  }
+  #scr-result[data-type="EF"]{ --t-bg:#5A2B3B; --t-accent:#FF9DBB; --t-soft:#7E4256; --t-chip:#6B3447; }
+  #scr-result[data-type="ET"]{ --t-bg:#4F4222; --t-accent:#FFD666; --t-soft:#6E5C2C; --t-chip:#5E4E27; }
+  #scr-result[data-type="IF"]{ --t-bg:#553025; --t-accent:#FFB08F; --t-soft:#744434; --t-chip:#663A2C; }
+  #scr-result[data-type="IT"]{ --t-bg:#332C5C; --t-accent:#C3B8FF; --t-soft:#4B4280; --t-chip:#3E3670; }
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height:100dvh;
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background-color:var(--page);
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.15) 50%, transparent 50%),
+    linear-gradient(rgba(255,255,255,.15) 50%, transparent 50%);
+  background-size:40px 40px;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button{ font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0; touch-action:manipulation; }
+img{ max-width:100%; }
+[hidden]{ display:none !important; }
+
+/* ---------- 쇼케이스(휴대폰) 프레임 ---------- */
+#phone{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(255,255,255,.55) 2px, transparent 2.6px);
+  background-size:30px 30px;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@media (min-width:560px){
+  #phone{
+    min-height:min(880px, calc(100dvh - 64px));
+    margin:32px auto;
+    border-radius:44px;
+    box-shadow:0 30px 70px rgba(140,50,80,.32), 0 0 0 8px var(--card-edge);
+  }
+}
+
+/* ---------- 화면 전환 ---------- */
+.screen{
+  display:none;
+  flex:1;
+  flex-direction:column;
+  padding:22px 20px 26px;
+  min-width:0;
+}
+.screen.active{ display:flex; animation:screenIn .34s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes screenIn{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+
+/* ---------- 버튼 ---------- */
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:58px; padding:14px 20px;
+  border-radius:999px;
+  font-weight:800; font-size:19px; letter-spacing:-.01em;
+  transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+  user-select:none;
+}
+.btn svg{ flex:none; }
+.btn-primary{
+  color:#fff;
+  background:var(--btn-grad);
+  box-shadow:0 6px 0 var(--btn-shadow), 0 16px 26px rgba(190,50,95,.28);
+}
+.btn-primary:active{ transform:translateY(4px); box-shadow:0 2px 0 var(--btn-shadow), 0 8px 14px rgba(190,50,95,.24); }
+.btn-primary[disabled]{ filter:grayscale(.3) opacity(.72); pointer-events:none; }
+.btn-ghost{
+  background:var(--card); color:var(--accent-text);
+  border:2.5px solid var(--line);
+  box-shadow:0 4px 0 rgba(175,85,115,.14);
+}
+.btn-ghost:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(175,85,115,.14); }
+.btn-small{ min-height:46px; padding:10px 18px; font-size:15.5px; width:auto; }
+
+.link-btn{
+  min-height:44px; padding:10px 14px;
+  font-size:14px; font-weight:700; color:var(--ink-2);
+  text-decoration:underline; text-underline-offset:3px;
+}
+.credit{ font-size:12.5px; color:var(--ink-2); text-align:center; margin:0; }
+
+/* ---------- 시작 화면 ---------- */
+.cover{ text-align:center; }
+.cover .pill-top{
+  align-self:center;
+  display:inline-flex; align-items:center; gap:4px;
+  margin:6px auto 12px;
+  padding:6px 16px;
+  background:var(--card); border:2px solid var(--line); border-radius:999px;
+  font-family:'Gaegu','Jua','Pretendard',sans-serif; font-weight:700; font-size:17px;
+  color:var(--accent-text);
+}
+.cover h1{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:36px; line-height:1.28; letter-spacing:-.02em;
+  margin:6px 0 0;
+}
+.cover h1 .hl{
+  color:var(--accent-text);
+  background-image:linear-gradient(transparent 62%, var(--hl) 62%);
+  background-repeat:no-repeat;
+  padding:0 2px;
+}
+.cover .sub{ font-size:16px; font-weight:600; color:var(--ink-2); margin:12px 0 0; }
+.cover-art{
+  margin:18px auto 6px; width:100%; max-width:308px;
+  background:var(--card); padding:10px; border-radius:36px;
+  box-shadow:var(--shadow);
+  transform:rotate(-1.6deg);
+  border:3px solid var(--card-edge);
+}
+.cover-art img{ display:block; width:100%; height:auto; border-radius:26px; }
+.cover .spacer{ flex:1; min-height:18px; }
+.cover .note{
+  font-family:'Gaegu','Pretendard',sans-serif; font-weight:700;
+  font-size:18px; color:var(--ink-2); margin:14px 0 0;
+}
+.foot{ margin-top:10px; display:flex; flex-direction:column; align-items:center; gap:2px; }
+
+/* ---------- 질문 화면 ---------- */
+.quiz-top{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.icon-btn{
+  flex:none; width:44px; height:44px; border-radius:50%;
+  background:var(--card); border:2.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--accent-text); font-size:20px; line-height:1;
+  transition:transform .12s ease;
+}
+.icon-btn:active{ transform:scale(.93); }
+.progress-wrap{ flex:1; min-width:0; padding:8px 10px 8px 2px; }
+.progress-track{
+  position:relative; height:14px; border-radius:999px;
+  background:var(--card); border:2px solid var(--line);
+}
+.progress-fill{
+  position:absolute; left:0; top:0; bottom:0; width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#FF9DBB,#E84376);
+  transition:width .35s cubic-bezier(.2,.8,.3,1);
+}
+.progress-marker{
+  position:absolute; top:50%; left:0%;
+  transform:translate(-50%,-52%);
+  font-size:20px; line-height:1;
+  filter:drop-shadow(0 2px 2px rgba(120,40,70,.3));
+  transition:left .35s cubic-bezier(.2,.8,.3,1);
+  pointer-events:none;
+}
+.quiz-count{
+  flex:none; min-width:52px; text-align:right;
+  font-family:'Jua','Pretendard',sans-serif; font-size:16px; color:var(--accent-text);
+}
+.q-card{
+  background:var(--card); border:3px solid var(--card-edge); border-radius:32px;
+  padding:26px 22px 26px; margin:6px 0 18px;
+  box-shadow:var(--shadow);
+  text-align:center;
+  min-height:190px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+}
+.q-card.in{ animation:qIn .32s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes qIn{ from{ opacity:0; transform:translateX(16px) scale(.985); } to{ opacity:1; transform:none; } }
+.q-card.in.back{ animation-name:qBack; }
+@keyframes qBack{ from{ opacity:0; transform:translateX(-16px) scale(.985); } to{ opacity:1; transform:none; } }
+.q-emoji{ font-size:42px; line-height:1; }
+.q-num{
+  font-family:'Gaegu','Pretendard',sans-serif; font-weight:700; font-size:19px;
+  color:var(--accent-text); line-height:1;
+}
+.q-text{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:24px; line-height:1.48; letter-spacing:-.01em; margin:0;
+}
+.opts{ display:flex; flex-direction:column; gap:14px; }
+.opt{
+  display:flex; align-items:center; gap:14px;
+  width:100%; min-height:74px; padding:16px 18px;
+  background:var(--card); border:2.5px solid var(--line); border-radius:26px;
+  text-align:left; font-size:17.5px; font-weight:700; line-height:1.45; color:var(--ink);
+  box-shadow:0 5px 0 rgba(180,90,120,.14);
+  transition:transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .12s ease;
+}
+.opt:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(180,90,120,.14); }
+.opt .ab{
+  flex:none; width:34px; height:34px; border-radius:50%;
+  background:#FFD3DF; color:#A62355;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Jua','Pretendard',sans-serif; font-size:18px;
+}
+.opt .opt-text{ flex:1; min-width:0; }
+.opt.picked{ background:#FFE5ED; border-color:#F28BA9; }
+.opt.chosen{
+  background:#FFD3DF; border-color:var(--accent); color:#4A2E35;
+  transform:scale(.985);
+}
+.opt[disabled]{ opacity:1; }
+.quiz-hint{
+  font-family:'Gaegu','Pretendard',sans-serif; font-weight:700;
+  font-size:17px; color:var(--ink-2); text-align:center; margin:16px 0 0;
+}
+
+/* ---------- 로딩 화면 ---------- */
+#scr-loading{ justify-content:center; align-items:center; text-align:center; }
+.bounce-row{ display:flex; justify-content:center; gap:10px; margin-bottom:22px; }
+.bounce-row span{
+  font-size:46px; line-height:1; display:inline-block;
+  animation:bounce .9s ease-in-out infinite;
+}
+.bounce-row span:nth-child(2){ animation-delay:.12s; }
+.bounce-row span:nth-child(3){ animation-delay:.24s; }
+.bounce-row span:nth-child(4){ animation-delay:.36s; }
+@keyframes bounce{ 0%,100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-16px) scale(1.06); } }
+.loading-title{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:26px; line-height:1.45; margin:0;
+}
+.loading-sub{ font-size:15px; color:var(--ink-2); margin:12px 0 0; font-weight:600; }
+
+/* ---------- 결과 화면 ---------- */
+.res-hero{
+  position:relative; overflow:hidden;
+  background:var(--t-bg);
+  border:3px solid var(--card-edge);
+  border-radius:36px;
+  padding:20px 16px 24px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+.res-hero::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.5) 3px, transparent 3.6px);
+  background-size:26px 26px; opacity:.55;
+}
+.res-hero > *{ position:relative; }
+.res-badge{
+  display:inline-flex; align-items:center; gap:4px;
+  background:var(--card); color:var(--t-accent);
+  font-family:'Jua','Pretendard',sans-serif; font-size:15px;
+  padding:6px 14px; border-radius:999px;
+}
+.res-art{
+  display:block; width:min(228px,58%); height:auto; margin:14px auto 12px;
+  background:#fff; padding:8px; border-radius:30px;
+  transform:rotate(-2deg);
+  box-shadow:0 12px 24px rgba(150,60,90,.22);
+}
+.res-name{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:34px; line-height:1.25; margin:0; color:var(--t-accent);
+  letter-spacing:-.01em;
+}
+.res-nick{ font-size:16.5px; font-weight:700; margin:8px 0 0; color:var(--ink); }
+.res-tags{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
+.tag{
+  background:var(--card); color:var(--t-accent);
+  font-size:14px; font-weight:800; padding:6px 12px; border-radius:999px;
+}
+.res-card{
+  background:var(--card); border:3px solid var(--card-edge);
+  border-radius:30px; padding:20px 20px 20px; margin-top:14px;
+  box-shadow:0 10px 24px rgba(175,85,115,.10);
+}
+.res-card h3{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:19px; margin:0 0 12px; color:var(--accent-text);
+}
+.res-desc{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.res-desc li{ position:relative; padding-left:22px; font-size:16.5px; line-height:1.62; font-weight:500; }
+.res-desc li::before{ content:'♡'; position:absolute; left:2px; top:0; color:var(--accent); font-weight:700; }
+.tip-text{ margin:0; font-size:16px; line-height:1.65; font-weight:500; color:var(--ink); }
+.pair-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pair{
+  background:var(--card-2); border-radius:22px; padding:14px 12px 14px;
+  text-align:center; min-width:0;
+}
+.pair-label{
+  display:inline-block; font-family:'Jua','Pretendard',sans-serif;
+  font-size:14px; color:var(--accent-text); line-height:1.2;
+}
+.pair-emoji{ font-size:30px; line-height:1; margin-top:8px; }
+.pair-name{ font-size:15.5px; font-weight:800; margin-top:6px; line-height:1.35; }
+.pair-reason{ font-size:13.5px; color:var(--ink-2); line-height:1.5; margin:6px 0 0; font-weight:500; }
+
+.save-box{ margin-top:16px; display:flex; flex-direction:column; gap:12px; }
+.preview{
+  display:none; background:var(--card); border:3px solid var(--card-edge);
+  border-radius:26px; padding:12px 12px 14px; text-align:center;
+  box-shadow:var(--shadow);
+}
+.preview.show{ display:block; animation:screenIn .3s ease both; }
+.preview img{ display:block; width:100%; height:auto; border-radius:18px; }
+.preview-note{ font-size:13.5px; color:var(--ink-2); line-height:1.55; margin:12px 2px 0; font-weight:600; }
+.preview .btn{ margin-top:10px; }
+
+/* ---------- 심층 테스트권 신청 ---------- */
+.lead{
+  position:relative;
+  margin-top:34px;
+  background:var(--card);
+  border-radius:34px;
+  padding:30px 20px 22px;
+  border:2.5px solid var(--line);
+  box-shadow:var(--shadow);
+  background-image:linear-gradient(180deg, var(--card-2) 0%, var(--card) 46%);
+}
+.lead-bow{
+  position:absolute; top:-24px; left:50%; transform:translateX(-50%);
+  width:52px; height:52px; border-radius:50%;
+  background:var(--bg); border:2.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-size:26px; line-height:1;
+  box-shadow:0 6px 12px rgba(175,85,115,.16);
+}
+.lead h2{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:23px; line-height:1.4; margin:4px 0 0; text-align:center; color:var(--ink);
+  letter-spacing:-.01em;
+}
+.lead .lead-sub{
+  font-size:15px; line-height:1.62; color:var(--ink-2); text-align:center;
+  margin:10px 2px 18px; font-weight:500;
+}
+.field{ display:flex; flex-direction:column; gap:7px; margin-bottom:14px; }
+.field label{ font-size:14px; font-weight:800; color:var(--ink); padding-left:4px; }
+.field label .opt-mark{ color:var(--ink-2); font-weight:600; font-size:13px; }
+.field input[type="text"]{
+  width:100%; height:52px; padding:0 16px;
+  border-radius:16px; border:2.5px solid var(--line);
+  background:var(--card-2); color:var(--ink);
+  font:600 17px 'Pretendard','Apple SD Gothic Neo',sans-serif;
+  -webkit-appearance:none; appearance:none;
+  outline:none;
+}
+.field input[type="text"]::placeholder{ color:var(--ink-2); opacity:.62; font-weight:500; }
+.field input[type="text"]:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(232,71,122,.18); background:var(--card); }
+.agree-row{
+  display:flex; align-items:flex-start; gap:10px;
+  padding:2px 4px 0; margin:2px 0 16px;
+  cursor:pointer;
+}
+.agree-row input[type="checkbox"]{
+  flex:none; width:24px; height:24px; margin:1px 0 0;
+  accent-color:var(--accent);
+}
+.agree-row span{ font-size:14px; line-height:1.5; color:var(--ink-2); font-weight:600; }
+.lead-error{
+  font-size:14px; font-weight:700; color:var(--accent-text);
+  margin:0 4px 12px; line-height:1.45;
+}
+.lead-form .btn-primary{ margin-top:2px; }
+
+.lead-done{ text-align:center; padding:6px 0 2px; animation:screenIn .34s ease both; }
+.done-check{
+  width:64px; height:64px; margin:0 auto 14px; border-radius:50%;
+  background:var(--btn-grad); color:#fff; font-size:32px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 20px rgba(190,50,95,.3);
+  animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes pop{ from{ transform:scale(.4); opacity:0; } to{ transform:scale(1); opacity:1; } }
+.lead-done h3{
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:24px; margin:0; color:var(--ink);
+}
+.done-sub{ font-size:15px; color:var(--ink-2); margin:8px 0 16px; line-height:1.55; font-weight:600; }
+.done-summary{
+  margin:0 0 8px; padding:6px 16px;
+  background:var(--card-2); border-radius:20px;
+  text-align:left;
+}
+.done-summary > div{
+  display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+  padding:11px 0; border-bottom:1.5px dashed var(--line);
+}
+.done-summary > div:last-child{ border-bottom:0; }
+.done-summary dt{ font-size:13.5px; font-weight:700; color:var(--ink-2); flex:none; }
+.done-summary dd{ margin:0; font-size:14.5px; font-weight:700; color:var(--ink); text-align:right; overflow-wrap:anywhere; }
+.lead-done .btn{ margin-top:12px; }
+.lead-done .done-hint{ font-size:13px; color:var(--ink-2); margin:12px 0 0; line-height:1.5; }
+
+/* ---------- 신청 내역 모달 ---------- */
+.modal{
+  position:fixed; inset:0; z-index:50;
+  background:rgba(55,25,36,.52);
+  display:none; align-items:flex-end; justify-content:center;
+  padding:16px;
+}
+.modal.open{ display:flex; }
+.modal-sheet{
+  width:100%; max-width:440px;
+  background:var(--card); border-radius:30px;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(0,0,0,.22);
+  animation:sheetUp .28s cubic-bezier(.2,.8,.3,1) both;
+}
+@media (min-width:560px){ .modal{ align-items:center; } }
+@keyframes sheetUp{ from{ transform:translateY(26px); opacity:0; } to{ transform:none; opacity:1; } }
+.modal-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.modal-head h3{
+  flex:1; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:21px; margin:0; color:var(--ink);
+}
+.modal-count{
+  font-size:13.5px; font-weight:700; color:var(--accent-text);
+  background:var(--card-2); border-radius:999px; padding:4px 10px;
+}
+.modal-close{
+  flex:none; width:44px; height:44px; border-radius:50%;
+  background:var(--card-2); border:2px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; color:var(--accent-text); line-height:1;
+}
+.modal-sheet textarea{
+  display:block; width:100%; height:300px;
+  border-radius:18px; border:2px solid var(--line);
+  background:var(--card-2); color:var(--ink);
+  padding:12px 14px;
+  font:500 14px/1.65 'Pretendard','Apple SD Gothic Neo',sans-serif;
+  resize:vertical; outline:none;
+}
+.modal-note{ font-size:13px; color:var(--ink-2); margin:10px 4px 0; line-height:1.5; }
+
+@media (max-width:350px){
+  .cover h1{ font-size:31px; }
+  .q-text{ font-size:21px; }
+  .pair-grid{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div id="phone">
+
+  <!-- ===== 시작 화면 ===== -->
+  <section id="scr-cover" class="screen active cover" aria-label="시작 화면">
+    <span class="pill-top">🍓 1분 컷 · 10문항</span>
+    <h1>나의 <span class="hl">디저트 공주</span><br>성격 테스트</h1>
+    <p class="sub">나는 어떤 달콤한 공주일까?</p>
+    <div class="cover-art">
+      <img src="cover.jpg" alt="딸기 케이크 성 앞에 선 리본 왕관 공주" width="720" height="960">
+    </div>
+    <div class="spacer"></div>
+    <button type="button" class="btn btn-primary" id="btn-start">시작하기</button>
+    <p class="note">생각나는 대로 고르면 돼요 · 정답은 없어요!</p>
+    <div class="foot">
+      <button type="button" class="link-btn btn-leads" hidden>🗂 신청 내역 보기</button>
+      <p class="credit">나의 디저트 공주 성격 테스트</p>
+    </div>
+  </section>
+
+  <!-- ===== 질문 화면 ===== -->
+  <section id="scr-quiz" class="screen" aria-label="질문">
+    <div class="quiz-top">
+      <button type="button" class="icon-btn" id="btn-back" aria-label="이전 질문으로">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="progress-wrap">
+        <div class="progress-track" id="q-bar" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="q-fill"></div>
+          <span class="progress-marker" id="q-marker" aria-hidden="true">🍓</span>
+        </div>
+      </div>
+      <span class="quiz-count" id="q-count" aria-live="polite">1 / 10</span>
+    </div>
+    <div class="q-card" id="q-card">
+      <span class="q-emoji" id="q-emoji" aria-hidden="true">🛋️</span>
+      <span class="q-num" id="q-num">Q1</span>
+      <h2 class="q-text" id="q-text">질문</h2>
+    </div>
+    <div class="opts" role="group" aria-label="답변 선택">
+      <button type="button" class="opt" id="opt-a">
+        <span class="ab" aria-hidden="true">A</span>
+        <span class="opt-text"></span>
+      </button>
+      <button type="button" class="opt" id="opt-b">
+        <span class="ab" aria-hidden="true">B</span>
+        <span class="opt-text"></span>
+      </button>
+    </div>
+    <p class="quiz-hint">더 끌리는 쪽을 콕 눌러 주세요!</p>
+  </section>
+
+  <!-- ===== 분석 중 화면 ===== -->
+  <section id="scr-loading" class="screen" aria-label="결과 분석 중">
+    <div class="bounce-row" aria-hidden="true"><span>🍓</span><span>🍋</span><span>🍑</span><span>🫐</span></div>
+    <h2 class="loading-title">당신의 디저트 공주를<br>찾고 있어요</h2>
+    <p class="loading-sub">10개의 답을 달콤하게 섞는 중…</p>
+  </section>
+
+  <!-- ===== 결과 화면 ===== -->
+  <section id="scr-result" class="screen" data-type="EF" aria-label="결과">
+    <div class="res-hero">
+      <span class="res-badge">👑 나의 디저트 공주</span>
+      <img class="res-art" id="res-art" src="type-ef.jpg" alt="딸기 크림 공주 일러스트" width="720" height="960">
+      <h2 class="res-name" id="res-name">딸기 크림 공주</h2>
+      <p class="res-nick" id="res-nick">별명</p>
+      <div class="res-tags" id="res-tags"></div>
+    </div>
+
+    <div class="res-card">
+      <h3>🍰 이게 바로 나!</h3>
+      <ul class="res-desc" id="res-desc"></ul>
+    </div>
+
+    <div class="res-card">
+      <h3>💌 연애·인간관계 꿀팁</h3>
+      <p class="tip-text" id="res-tip"></p>
+    </div>
+
+    <div class="res-card">
+      <h3>💞 짝꿍 궁합</h3>
+      <div class="pair-grid">
+        <div class="pair" id="pair-fantasy"></div>
+        <div class="pair" id="pair-caution"></div>
+      </div>
+    </div>
+
+    <div class="save-box">
+      <button type="button" class="btn btn-primary" id="btn-save">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+        결과 이미지 저장하기
+      </button>
+      <p class="credit" id="save-note"></p>
+      <div class="preview" id="save-preview">
+        <img id="save-preview-img" alt="저장된 결과 이미지 미리보기">
+        <p class="preview-note">이미지가 잘 저장되지 않았다면, 위 미리보기를 길게 눌러 사진에 저장하거나 아래 버튼을 다시 눌러 주세요.</p>
+        <button type="button" class="btn btn-ghost btn-small" id="btn-resave">다시 저장하기</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btn-retry">테스트 다시하기</button>
+    </div>
+
+    <!-- 심층 테스트권 신청 -->
+    <div class="lead" id="lead">
+      <div class="lead-bow" aria-hidden="true">🎀</div>
+
+      <form class="lead-form" id="lead-form" novalidate>
+        <h2>카카오톡 아이디 등록하면<br>심층 테스트권 드림</h2>
+        <p class="lead-sub">지금 나온 유형보다 더 디테일한 연애·인간관계 심층 결과를 카카오톡으로 보내드려요!</p>
+
+        <div class="field">
+          <label for="lead-kakao">카카오톡 아이디 <span class="opt-mark">(필수)</span></label>
+          <input type="text" id="lead-kakao" name="kakao" placeholder="예: naye_princess" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" inputmode="text">
+        </div>
+        <div class="field">
+          <label for="lead-nick">닉네임 <span class="opt-mark">(선택)</span></label>
+          <input type="text" id="lead-nick" name="nick" placeholder="불리고 싶은 이름" autocomplete="off" maxlength="20">
+        </div>
+
+        <label class="agree-row" for="lead-agree">
+          <input type="checkbox" id="lead-agree" name="agree">
+          <span>심층 테스트권 안내 및 카카오톡 연락 목적의 아이디 수집에 동의해요</span>
+        </label>
+
+        <p class="lead-error" id="lead-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary" id="btn-lead">심층 테스트권 신청하기</button>
+      </form>
+
+      <div class="lead-done" id="lead-done" hidden>
+        <div class="done-check" aria-hidden="true">✓</div>
+        <h3>신청이 접수되었어요!</h3>
+        <p class="done-sub">카카오톡으로 심층 테스트 결과를 보내드릴게요 :)</p>
+        <dl class="done-summary" id="done-summary"></dl>
+        <a class="btn btn-ghost" id="lead-openchat" href="#" target="_blank" rel="noopener" hidden>오픈채팅으로 문의하기</a>
+        <p class="done-hint" id="done-hint"></p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <button type="button" class="link-btn btn-leads" hidden>🗂 신청 내역 보기</button>
+      <p class="credit">나의 디저트 공주 성격 테스트 · 결과는 이미지로도 저장돼요</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== 신청 내역 모달 (미니앱 전용) ===== -->
+<div class="modal" id="leads-modal" role="dialog" aria-modal="true" aria-labelledby="leads-title">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="leads-title">신청 내역</h3>
+      <span class="modal-count" id="leads-count">총 0건</span>
+      <button type="button" class="modal-close" id="btn-leads-close" aria-label="닫기">✕</button>
+    </div>
+    <textarea id="leads-text" readonly aria-label="카카오톡 아이디 신청 내역"></textarea>
+    <p class="modal-note">길게 눌러 전체 선택해서 복사할 수 있어요. 이 기기에서 들어온 신청이 모두 여기에 쌓여요.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     설정
+     - 미니앱 버전: 신청 내용이 localStorage에 신청 건별 키(ppt_lead_<timestamp>)로 쌓임
+     - 외부 공유용 웹 버전(princess-test-web)에서는 PLATFORM = "web" 으로 바뀌고,
+       LEAD_ENDPOINT / KAKAO_OPENCHAT_URL 을 채우면 그대로 연결됨
+     ============================================================ */
+  var PLATFORM = "web";          // "web" on the GitHub Pages copy
+  var LEAD_ENDPOINT = "";            // web: https 수신 URL (Formspree 등, JSON POST)
+  var KAKAO_OPENCHAT_URL = "";       // web: 카카오톡 오픈채팅 링크
+
+  var LEAD_PREFIX = 'ppt_lead_';
+
+  /* ============================================================
+     유형 데이터
+     ============================================================ */
+  var TYPES = {
+    EF: {
+      key:'EF', name:'딸기 크림 공주', emoji:'🍓', img:'type-ef.jpg',
+      nick:'만나면 기분 좋아지는 햇살 리액션 여왕',
+      cardLine:'사람들 사이에서 에너지 뿜뿜! 리액션 200% 애정 만렙 공주',
+      desc:[
+        '사람들 사이에 있으면 에너지가 뿜뿜 솟는 천생 분위기 메이커!',
+        '친구 얘기엔 리액션이 200%, 같이 웃고 같이 울어주는 애정 만렙이야.',
+        '다만 혼자 오래 있으면 스르륵 방전될 수 있어, 수다가 최고의 충전기!'
+      ],
+      tip:'밝은 에너지가 최고의 무기예요. 모두를 챙기다 지치지 않게, 나를 편하게 해주는 한 사람에게는 속마음도 솔직하게 보여주세요.',
+      tags:['인간햇살','리액션부자','분위기메이커'],
+      fantasy:'IT', caution:'ET',
+      c:{ bg:'#FFE1EA', bg2:'#FFF4F8', accent:'#C4275A', soft:'#FFB3C7', chip:'#FFD3DF' }
+    },
+    ET: {
+      key:'ET', name:'레몬 타르트 공주', emoji:'🍋', img:'type-et.jpg',
+      nick:'할 말은 다 하는 똑 부러진 리더 공주',
+      cardLine:'할 말은 다 하는 당당함! 추진력 만렙 걸크러시 공주',
+      desc:[
+        '머릿속에 계획표가 딱 그려진 추진력 만렙!',
+        '호불호가 확실해서 좋은 건 끝까지, 아닌 건 쿨하게 정리하는 타입.',
+        '겉은 새콤해 보여도 속은 의외로 다정해서, 챙길 사람은 조용히 다 챙겨.'
+      ],
+      tip:'솔직함은 매력이지만, 가끔은 틀린 말보다 다정한 말이 더 듣고 싶을 때가 있어요. 한 마디 더 부드럽게!',
+      tags:['호불호확실','추진력만렙','걸크러시'],
+      fantasy:'IF', caution:'EF',
+      c:{ bg:'#FFF4D1', bg2:'#FFFCF0', accent:'#9A5C00', soft:'#FFE08A', chip:'#FFEBB0' }
+    },
+    IF: {
+      key:'IF', name:'복숭아 푸딩 공주', emoji:'🍑', img:'type-if.jpg',
+      nick:'찐친에게 다 퍼주는 말랑말랑 감성 요정',
+      cardLine:'찐친에게 다 퍼주는 말랑말랑 감성 다정 공주',
+      desc:[
+        '혼자만의 시간에서도 행복을 잘 느끼는 섬세한 감성파.',
+        '낯을 가리지만 한 번 마음을 열면 찐친에게는 끝없이 퍼주는 다정형.',
+        '작은 말 한마디에 마음이 오래 남아서, 혼자 괜히 속상해지기도 해.'
+      ],
+      tip:'표정만 보고 혼자 추측하지 말고, 궁금하고 서운한 건 살짝 물어보세요. 당신의 다정함은 분명히 전해져요.',
+      tags:['말랑감성','찐친러버','다정다감'],
+      fantasy:'ET', caution:'IT',
+      c:{ bg:'#FFE6DD', bg2:'#FFF6F2', accent:'#A64A22', soft:'#FFC2AE', chip:'#FFD5C7' }
+    },
+    IT: {
+      key:'IT', name:'블루베리 마카롱 공주', emoji:'🫐', img:'type-it.jpg',
+      nick:'혼자만의 시간이 필요한 시크 집순이 공주',
+      cardLine:'혼자만의 시간에 충전하는 시크 반전 매력 공주',
+      desc:[
+        '사람들 속에 있으면 기가 슥 빠지고, 혼자 시간에 완전히 충전되는 집순이.',
+        '눈치가 빠르고 섬세해서 분위기 변화를 누구보다 먼저 알아채.',
+        '처음엔 시크해 보여도 친해지면 엉뚱하고 다정한 반전 매력이 가득!'
+      ],
+      tip:'마음 표현이 서툴더라도 짧은 카톡 한 통이면 상대는 충분히 느껴요. 솔직한 한마디를 아끼지 마세요.',
+      tags:['시크집순이','눈치백단','반전매력'],
+      fantasy:'EF', caution:'IF',
+      c:{ bg:'#EBE6FF', bg2:'#F7F5FF', accent:'#5B4BC4', soft:'#C9BFFF', chip:'#DCD5FF' }
+    }
+  };
+
+  var PAIR_REASON = {
+    EF: {
+      IT: '신나게 떠들어도 조용히 다 들어주는 차분한 상대',
+      ET: '둘 다 에너지가 넘쳐서, 말속도가 다르면 서로 서운할 수 있어요'
+    },
+    ET: {
+      IF: '당신의 직진을 말랑하게 받아주는 다정한 상대',
+      EF: '둘 다 에너지가 넘쳐서, 말속도가 다르면 서로 서운할 수 있어요'
+    },
+    IF: {
+      ET: '당신의 고민을 시원하게 정리해 주는 똑 부러진 상대',
+      IT: '둘 다 마음을 안에 쌓아 둬서, 오해가 생기면 조용히 멀어질 수 있어요'
+    },
+    IT: {
+      EF: '당신의 조용한 시간도 햇살처럼 채워 주는 상대',
+      IF: '둘 다 마음을 안에 쌓아 둬서, 오해가 생기면 조용히 멀어질 수 있어요'
+    }
+  };
+
+  /* ============================================================
+     질문 10문항 (2지선다 · E/I 5문항 + F/T 5문항)
+     ============================================================ */
+  var QUESTIONS = [
+    { axis:'EI', emoji:'🛋️', q:'아무 약속 없는 토요일 아침! 나는?',
+      a:{ text:'당장 친구한테 전화해서 놀자고 한다', v:'E' },
+      b:{ text:'이불 속에서 넷플릭스 정주행 시작!', v:'I' } },
+    { axis:'EI', emoji:'🎉', q:'기분 좋은 일이 생긴 날, 제일 먼저 하는 건?',
+      a:{ text:'친구들 단체방에 바로 자랑한다', v:'E' },
+      b:{ text:'혼자 음악 들으면서 행복에 젖는다', v:'I' } },
+    { axis:'EI', emoji:'☕', q:'새로 생긴 핫플 카페에 갔다! 나는?',
+      a:{ text:'사장님한테 추천 메뉴도 묻고 수다 떤다', v:'E' },
+      b:{ text:'창가 자리 잡고 조용히 음악 들으며 힐링', v:'I' } },
+    { axis:'EI', emoji:'📵', q:'친구가 갑자기 약속을 취소했을 때?',
+      a:{ text:'다른 친구한테 바로 연락해서 새 약속 잡는다', v:'E' },
+      b:{ text:'오히려 좋아! 나만의 시간으로 바꾼다', v:'I' } },
+    { axis:'EI', emoji:'🫧', q:'오랜만에 간 모임에서 나는?',
+      a:{ text:'5분 만에 모두와 친해져서 분위기 띄운다', v:'E' },
+      b:{ text:'아는 친구 옆에 딱 붙어서 조용히 리액션', v:'I' } },
+
+    { axis:'FT', emoji:'🧸', q:'친구가 "나 오늘 너무 우울해…"라고 할 때?',
+      a:{ text:'무슨 일인지 다 들어주고 같이 속상해한다', v:'F' },
+      b:{ text:'어떻게 풀지 같이 해결책부터 찾아본다', v:'T' } },
+    { axis:'FT', emoji:'🛍️', q:'쇼핑할 때 나는?',
+      a:{ text:'마음에 쏙 드는 디자인이면 바로 산다', v:'F' },
+      b:{ text:'리뷰, 가격 다 비교하고 후회 없을 때 산다', v:'T' } },
+    { axis:'FT', emoji:'🗯️', q:'친구랑 생각이 정반대일 때?',
+      a:{ text:'둘 다 이해되니까 기분 안 상하게 맞춰준다', v:'F' },
+      b:{ text:'누가 맞는지 차분히 근거로 따져본다', v:'T' } },
+    { axis:'FT', emoji:'🎬', q:'영화나 드라마를 다 본 직후?',
+      a:{ text:'주인공에 감정이입해서 한참 여운에 젖는다', v:'F' },
+      b:{ text:'전개가 왜 저랬는지 결말을 분석해본다', v:'T' } },
+    { axis:'FT', emoji:'📝', q:'팀 프로젝트에서 내 역할은?',
+      a:{ text:'팀원들 기분 챙기고 분위기 띄우는 담당', v:'F' },
+      b:{ text:'일정 짜고 맡은 일 정확히 해내는 담당', v:'T' } }
+  ];
+
+  /* ============================================================
+     공통 유틸
+     ============================================================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+    });
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtTime(ts){
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()) +
+           ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ============================================================
+     상태 & 화면 전환
+     ============================================================ */
+  var state = {
+    idx: 0,
+    answers: new Array(QUESTIONS.length).fill(null),
+    result: null,
+    cardUrl: null,
+    locked: false,
+    timer: null
+  };
+
+  var SCREENS = ['cover','quiz','loading','result'];
+  var lastCardAnim = '';
+
+  function go(name){
+    SCREENS.forEach(function(n){
+      var el = $('scr-' + n);
+      if(n === name) el.classList.add('active'); else el.classList.remove('active');
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ============================================================
+     이미지 미리 로드
+     ============================================================ */
+  var IMG = {};
+  function preloadImages(){
+    var srcs = ['cover.jpg'];
+    Object.keys(TYPES).forEach(function(k){ srcs.push(TYPES[k].img); });
+    srcs.forEach(function(src){
+      var im = new Image();
+      im.src = src;
+      IMG[src] = im;
+    });
+  }
+
+  /* ============================================================
+     시작 / 질문
+     ============================================================ */
+  function startTest(){
+    clearTimeout(state.timer);
+    state.idx = 0;
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    state.result = null;
+    state.cardUrl = null;
+    state.locked = false;
+    renderQuestion('in');
+    go('quiz');
+  }
+
+  function renderQuestion(dir){
+    var q = QUESTIONS[state.idx];
+    var prev = state.answers[state.idx];
+    $('q-emoji').textContent = q.emoji;
+    $('q-num').textContent = 'Q' + (state.idx + 1);
+    $('q-text').textContent = q.q;
+    setOption($('opt-a'), 'A', q.a.text, q.a.v, prev === q.a.v);
+    setOption($('opt-b'), 'B', q.b.text, q.b.v, prev === q.b.v);
+    $('opt-a').disabled = false;
+    $('opt-b').disabled = false;
+    state.locked = false;
+    setProgress(state.idx);
+    animateCard(dir || 'in');
+  }
+
+  function setOption(btn, letter, text, v, picked){
+    btn.querySelector('.opt-text').textContent = text;
+    btn.dataset.v = v;
+    btn.classList.toggle('picked', !!picked);
+    btn.classList.remove('chosen');
+  }
+
+  function setProgress(answered){
+    var pct = Math.max(0, Math.min(100, (answered / QUESTIONS.length) * 100));
+    $('q-fill').style.width = pct + '%';
+    $('q-marker').style.left = pct + '%';
+    $('q-count').textContent = (state.idx + 1) + ' / ' + QUESTIONS.length;
+    $('q-bar').setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+
+  function animateCard(dir){
+    var card = $('q-card');
+    card.classList.remove('in', 'back');
+    // reflow로 애니메이션 재시작
+    void card.offsetWidth;
+    if(dir === 'back') card.classList.add('back');
+    card.classList.add('in');
+  }
+
+  function answer(btn){
+    if(state.locked) return;
+    state.locked = true;
+    state.answers[state.idx] = btn.dataset.v;
+    var opts = document.querySelectorAll('.opt');
+    opts.forEach(function(b){ b.disabled = true; b.classList.remove('picked'); });
+    btn.classList.add('chosen');
+    setProgress(state.idx + 1);
+    var nextIdx = state.idx + 1;
+    state.timer = setTimeout(function(){
+      if(nextIdx < QUESTIONS.length){
+        state.idx = nextIdx;
+        renderQuestion('in');
+      } else {
+        finishTest();
+      }
+    }, 320);
+  }
+
+  function back(){
+    if(state.locked) return;
+    clearTimeout(state.timer);
+    if(state.idx === 0){ go('cover'); return; }
+    state.idx -= 1;
+    renderQuestion('back');
+  }
+
+  function computeType(){
+    var e = 0, f = 0;
+    QUESTIONS.forEach(function(q, i){
+      var a = state.answers[i];
+      if(q.axis === 'EI' && a === 'E') e++;
+      if(q.axis === 'FT' && a === 'F') f++;
+    });
+    return (e >= 3 ? 'E' : 'I') + (f >= 3 ? 'F' : 'T');
+  }
+
+  function finishTest(){
+    var key = computeType();
+    state.result = key;
+    go('loading');
+    state.timer = setTimeout(function(){
+      renderResult(TYPES[key]);
+      go('result');
+    }, 1500);
+  }
+
+  /* ============================================================
+     결과 렌더링
+     ============================================================ */
+  function renderResult(t){
+    $('scr-result').dataset.type = t.key;
+    $('res-art').src = t.img;
+    $('res-art').alt = t.name + ' 일러스트';
+    $('res-name').textContent = t.emoji + ' ' + t.name;
+    $('res-nick').textContent = t.nick;
+    $('res-tags').innerHTML = t.tags.map(function(s){ return '<span class="tag">#' + esc(s) + '</span>'; }).join('');
+    $('res-desc').innerHTML = t.desc.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('');
+    $('res-tip').textContent = t.tip;
+
+    var f = TYPES[t.fantasy], c = TYPES[t.caution];
+    $('pair-fantasy').innerHTML =
+      '<span class="pair-label">♡ 환상의 짝꿍</span>' +
+      '<div class="pair-emoji" aria-hidden="true">' + f.emoji + '</div>' +
+      '<div class="pair-name">' + esc(f.name) + '</div>' +
+      '<p class="pair-reason">' + esc(PAIR_REASON[t.key][t.fantasy]) + '</p>';
+    $('pair-caution').innerHTML =
+      '<span class="pair-label">! 조심할 짝꿍</span>' +
+      '<div class="pair-emoji" aria-hidden="true">' + c.emoji + '</div>' +
+      '<div class="pair-name">' + esc(c.name) + '</div>' +
+      '<p class="pair-reason">' + esc(PAIR_REASON[t.key][t.caution]) + '</p>';
+
+    $('save-preview').classList.remove('show');
+    $('save-preview-img').removeAttribute('src');
+    $('save-note').textContent = '';
+    $('btn-save').disabled = false;
+    state.cardUrl = null;
+
+    resetLeadUI();
+
+    // 결과 화면이 그려지면 바로 카드 이미지를 만들어 둔다 (버튼 탭 때 지연 없이 저장)
+    requestAnimationFrame(function(){
+      prepareCard(t);
+    });
+  }
+
+  /* ============================================================
+     결과 이미지 카드 (순수 Canvas API · 1080×1350)
+     ============================================================ */
+  function roundRectPath(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, maxW){
+    var lines = [], line = '';
+    for(var i = 0; i < text.length; i++){
+      var ch = text[i];
+      if(line && ctx.measureText(line + ch).width > maxW){
+        var sp = line.lastIndexOf(' ');
+        if(sp > 0 && ch !== ' '){
+          lines.push(line.slice(0, sp));
+          line = line.slice(sp + 1) + ch;
+        } else {
+          lines.push(line);
+          line = (ch === ' ') ? '' : ch;
+        }
+      } else {
+        line += ch;
+      }
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  var FONT_FALLBACK = ', "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+
+  function drawResultCard(t, img){
+    var W = 1080, H = 1350;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var x = canvas.getContext('2d');
+    var cc = t.c;
+    var INK = '#4A2E35', SUB = '#6B4A53';
+    var JUA = '400 %spx Jua, Pretendard' + FONT_FALLBACK;
+    var PRE = '700 %spx Pretendard' + FONT_FALLBACK;
+    var PRER = '500 %spx Pretendard' + FONT_FALLBACK;
+    function jua(sz){ return JUA.replace('%s', sz); }
+    function pre(sz){ return PRE.replace('%s', sz); }
+    function prer(sz){ return PRER.replace('%s', sz); }
+
+    // 바탕 그라데이션
+    var bg = x.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, cc.bg);
+    bg.addColorStop(1, cc.bg2);
+    x.fillStyle = bg;
+    x.fillRect(0, 0, W, H);
+
+    // 도트 패턴
+    x.fillStyle = 'rgba(255,255,255,0.55)';
+    for(var row = 0; row < 13; row++){
+      for(var col = 0; col < 11; col++){
+        var px = 34 + col * 108 + (row % 2 ? 54 : 0);
+        var py = 30 + row * 112;
+        x.beginPath();
+        x.arc(px, py, 9, 0, Math.PI * 2);
+        x.fill();
+      }
+    }
+
+    // 크림 카드
+    x.save();
+    x.shadowColor = 'rgba(150,60,90,0.22)';
+    x.shadowBlur = 44;
+    x.shadowOffsetY = 16;
+    x.fillStyle = '#FFFCF8';
+    roundRectPath(x, 54, 54, W - 108, H - 108, 64);
+    x.fill();
+    x.restore();
+
+    // 레이스 점선 테두리
+    x.save();
+    x.strokeStyle = cc.soft;
+    x.lineWidth = 4;
+    x.setLineDash([2, 14]);
+    x.lineCap = 'round';
+    roundRectPath(x, 86, 86, W - 172, H - 172, 44);
+    x.stroke();
+    x.restore();
+
+    x.textAlign = 'center';
+    x.textBaseline = 'alphabetic';
+
+    // 헤더
+    x.fillStyle = cc.accent;
+    x.font = jua(31);
+    x.fillText('나의 디저트 공주 성격 테스트', W / 2, 136);
+
+    // 일러스트 프레임
+    var iw = 390, ih = 520, ix = (W - iw) / 2, iy = 152;
+    x.save();
+    x.shadowColor = 'rgba(150,60,90,0.25)';
+    x.shadowBlur = 28;
+    x.shadowOffsetY = 12;
+    x.fillStyle = '#FFFFFF';
+    roundRectPath(x, ix - 14, iy - 14, iw + 28, ih + 28, 52);
+    x.fill();
+    x.restore();
+    x.save();
+    roundRectPath(x, ix, iy, iw, ih, 38);
+    x.clip();
+    if(img && img.naturalWidth){
+      x.drawImage(img, ix, iy, iw, ih);
+    }
+    x.restore();
+
+    // 유형명
+    x.fillStyle = cc.accent;
+    x.font = jua(74);
+    x.fillText(t.emoji + ' ' + t.name, W / 2, 772);
+
+    // 한 줄 별명
+    x.fillStyle = INK;
+    x.font = pre(32);
+    x.fillText(t.nick, W / 2, 824);
+
+    // 한 줄 소개 (최대 2줄)
+    x.font = prer(34);
+    x.fillStyle = SUB;
+    var lines = wrapText(x, t.cardLine, 840).slice(0, 2);
+    var ly = 878;
+    for(var i = 0; i < lines.length; i++){
+      x.fillText(lines[i], W / 2, ly);
+      ly += 48;
+    }
+
+    // 해시태그
+    x.fillStyle = cc.accent;
+    x.font = jua(31);
+    x.fillText('#' + t.tags.join('  #'), W / 2, 976);
+
+    // 점선 구분
+    x.save();
+    x.strokeStyle = cc.soft;
+    x.lineWidth = 4;
+    x.setLineDash([2, 12]);
+    x.lineCap = 'round';
+    x.beginPath();
+    x.moveTo(150, 1008);
+    x.lineTo(W - 150, 1008);
+    x.stroke();
+    x.restore();
+
+    // 짝꿍 줄
+    function pairRow(y, label, pt){
+      roundRectPath(x, 120, y, 840, 62, 31);
+      x.fillStyle = cc.chip;
+      x.fill();
+      x.textAlign = 'left';
+      x.fillStyle = cc.accent;
+      x.font = jua(29);
+      x.fillText(label, 152, y + 41);
+      x.textAlign = 'right';
+      x.fillStyle = INK;
+      x.font = pre(29);
+      x.fillText(pt.emoji + ' ' + pt.name, 928, y + 41);
+      x.textAlign = 'center';
+    }
+    pairRow(1022, '♡ 환상의 짝꿍', TYPES[t.fantasy]);
+    pairRow(1094, '! 조심할 짝꿍', TYPES[t.caution]);
+
+    // 하단 문구
+    x.fillStyle = cc.accent;
+    x.font = jua(31);
+    x.fillText('카카오톡 아이디 등록하면 심층 테스트권 증정!', W / 2, 1208);
+
+    x.fillStyle = '#B08D96';
+    x.font = prer(21);
+    x.fillText('나의 디저트 공주 성격 테스트', W / 2, 1250);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function prepareCard(t){
+    return new Promise(function(resolve){
+      try{
+        var img = IMG[t.img];
+        var ready = function(){
+          var go2 = function(){
+            try{ state.cardUrl = drawResultCard(t, img); }
+            catch(e){ state.cardUrl = null; }
+            resolve(state.cardUrl);
+          };
+          if(document.fonts && document.fonts.ready){
+            document.fonts.ready.then(go2).catch(go2);
+          } else {
+            go2();
+          }
+        };
+        if(img && img.complete && img.naturalWidth) ready();
+        else {
+          var probe = new Image();
+          probe.onload = function(){ IMG[t.img] = probe; img = probe; ready(); };
+          probe.onerror = function(){ ready(); };
+          probe.src = t.img;
+        }
+      }catch(e){ resolve(null); }
+    });
+  }
+
+  function triggerDownload(t){
+    if(!state.cardUrl) return false;
+    try{
+      var a = document.createElement('a');
+      a.href = state.cardUrl;
+      a.download = '디저트공주_' + t.name.replace(/\s+/g, '') + '.png';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function showPreview(){
+    if(!state.cardUrl) return;
+    $('save-preview-img').src = state.cardUrl;
+    $('save-preview').classList.add('show');
+  }
+
+  function onSaveClick(){
+    var t = TYPES[state.result];
+    if(!t) return;
+    if(!state.cardUrl){
+      $('btn-save').disabled = true;
+      prepareCard(t).then(function(){
+        $('btn-save').disabled = false;
+        showPreview();
+        if(state.cardUrl) $('btn-resave').focus();
+      });
+      return;
+    }
+    triggerDownload(t);
+    showPreview();
+    $('save-note').textContent = '결과 이미지가 준비됐어요! 공유 시트가 안 열리면 아래 미리보기를 길게 눌러 저장해 주세요.';
+  }
+
+  function onResaveClick(){
+    var t = TYPES[state.result];
+    if(!t || !state.cardUrl) return;
+    triggerDownload(t);
+  }
+
+  function retry(){
+    clearTimeout(state.timer);
+    startTest();
+  }
+
+  /* ============================================================
+     심층 테스트권 신청
+     ============================================================ */
+  function getSavedLeads(){
+    var out = [];
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(LEAD_PREFIX) === 0){
+          try{
+            var v = JSON.parse(localStorage.getItem(k));
+            if(v && v.kakao){ v._key = k; out.push(v); }
+          }catch(e){}
+        }
+      }
+    }catch(e){}
+    out.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+    return out;
+  }
+
+  function saveLocalLead(payload){
+    try{
+      var key = LEAD_PREFIX + Date.now() + (Math.floor(Math.random() * 900) + 100);
+      localStorage.setItem(key, JSON.stringify(payload));
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function showLeadError(msg){
+    var el = $('lead-error');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function clearLeadError(){
+    var el = $('lead-error');
+    el.hidden = true;
+    el.textContent = '';
+  }
+
+  function resetLeadUI(){
+    $('lead-form').hidden = false;
+    $('lead-done').hidden = true;
+    $('lead-form').reset();
+    clearLeadError();
+    var btn = $('btn-lead');
+    btn.disabled = false;
+    btn.textContent = '심층 테스트권 신청하기';
+    $('lead-openchat').hidden = true;
+  }
+
+  function showLeadDone(payload){
+    var t = TYPES[payload.type];
+    $('lead-form').hidden = true;
+    $('lead-done').hidden = false;
+
+    var rows = [
+      ['나의 유형', payload.typeName + ' (' + payload.type + ')'],
+      ['카카오톡 아이디', payload.kakao],
+      ['닉네임', payload.nick || '-'],
+      ['신청 시간', payload.time]
+    ];
+    $('done-summary').innerHTML = rows.map(function(r){
+      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+
+    var hint = $('done-hint');
+    if(PLATFORM === 'web' && KAKAO_OPENCHAT_URL){
+      var oc = $('lead-openchat');
+      oc.href = KAKAO_OPENCHAT_URL;
+      oc.hidden = false;
+      hint.textContent = '카카오톡 오픈채팅으로도 심층 테스트를 받을 수 있어요.';
+    } else if(PLATFORM === 'miniapp'){
+      hint.textContent = '아래 "신청 내역 보기"에서 지금까지 쌓인 신청을 확인할 수 있어요.';
+    } else {
+      hint.textContent = '깜빡했다면 같은 카카오톡 아이디로 다시 신청해 주세요.';
+    }
+  }
+
+  function onLeadSubmit(e){
+    if(e) e.preventDefault();
+    clearLeadError();
+    var kakao = $('lead-kakao').value.trim().replace(/^@+/, '');
+    var nick = $('lead-nick').value.trim();
+    var agree = $('lead-agree').checked;
+
+    if(kakao.length < 2){
+      showLeadError('카카오톡 아이디를 입력해 주세요 :)');
+      $('lead-kakao').focus();
+      return;
+    }
+    if(!/^[A-Za-z0-9._-]{2,24}$/.test(kakao)){
+      showLeadError('카카오톡 아이디는 영문·숫자·._- 조합으로 적어 주세요.');
+      $('lead-kakao').focus();
+      return;
+    }
+    if(!agree){
+      showLeadError('아이디 수집 동의에 체크해 주셔야 신청이 완료돼요.');
+      $('lead-agree').focus();
+      return;
+    }
+
+    var t = TYPES[state.result];
+    var now = Date.now();
+    var payload = {
+      kakao: kakao,
+      nick: nick,
+      type: t.key,
+      typeName: t.name,
+      at: now,
+      time: fmtTime(now),
+      source: PLATFORM
+    };
+
+    var btn = $('btn-lead');
+    btn.disabled = true;
+    btn.textContent = '신청 중…';
+
+    var done = function(){
+      showLeadDone(payload);
+      // 완료 카드가 보이도록 살짝 스크롤
+      setTimeout(function(){
+        var el = $('lead');
+        if(el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    };
+
+    if(PLATFORM === 'web' && LEAD_ENDPOINT){
+      fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        done();
+      }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = '심층 테스트권 신청하기';
+        showLeadError('전송에 실패했어요. 잠시 후 다시 눌러 주세요.');
+      });
+    } else {
+      saveLocalLead(payload);
+      done();
+    }
+  }
+
+  /* ============================================================
+     신청 내역 모달 (미니앱 전용)
+     ============================================================ */
+  function openLeads(){
+    var leads = getSavedLeads();
+    $('leads-count').textContent = '총 ' + leads.length + '건';
+    $('leads-text').value = leads.length
+      ? leads.map(function(l, i){
+          var nick = l.nick ? (' · 닉: ' + l.nick) : '';
+          return '[' + (i + 1) + '] ' + (l.time || fmtTime(l.at)) + ' | ' +
+                 l.typeName + '(' + l.type + ') | 카톡: ' + l.kakao + nick;
+        }).join('\n')
+      : '아직 신청 내역이 없어요.';
+    $('leads-modal').classList.add('open');
+  }
+  function closeLeads(){
+    $('leads-modal').classList.remove('open');
+  }
+
+  /* ============================================================
+     초기화
+     ============================================================ */
+  function init(){
+    preloadImages();
+
+    var isMini = (PLATFORM === 'miniapp');
+    var leadBtns = document.querySelectorAll('.btn-leads');
+    for(var i = 0; i < leadBtns.length; i++){
+      leadBtns[i].hidden = !isMini;
+      leadBtns[i].addEventListener('click', openLeads);
+    }
+
+    $('btn-start').addEventListener('click', startTest);
+    $('btn-back').addEventListener('click', back);
+    $('opt-a').addEventListener('click', function(){ answer(this); });
+    $('opt-b').addEventListener('click', function(){ answer(this); });
+    $('btn-save').addEventListener('click', onSaveClick);
+    $('btn-resave').addEventListener('click', onResaveClick);
+    $('btn-retry').addEventListener('click', retry);
+    $('lead-form').addEventListener('submit', onLeadSubmit);
+    $('btn-leads-close').addEventListener('click', closeLeads);
+    $('leads-modal').addEventListener('click', function(e){
+      if(e.target === $('leads-modal')) closeLeads();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeLeads();
+    });
+
+    if(isMini){
+      document.querySelectorAll('.btn-leads').forEach(function(b){ b.hidden = false; });
+    }
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
