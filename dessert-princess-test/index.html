@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFE3EC">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍓</text></svg>">
 <meta name="description" content="나는 어떤 달콤한 공주일까? 1분 컷 디저트 공주 성격 테스트 · 결과 이미지 저장 가능">
 <title>🍓 디저트 공주 성격 테스트</title>
-
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍓</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
@@ -219,7 +218,7 @@ img{ max-width:100%; }
   transition:transform .12s ease;
 }
 .icon-btn:active{ transform:scale(.93); }
-.progress-wrap{ flex:1; min-width:0; padding:8px 10px 8px 2px; }
+.progress-wrap{ flex:1; min-width:0; padding:8px 10px 8px 12px; }
 .progress-track{
   position:relative; height:14px; border-radius:999px;
   background:var(--card); border:2px solid var(--line);
@@ -241,6 +240,10 @@ img{ max-width:100%; }
 .quiz-count{
   flex:none; min-width:52px; text-align:right;
   font-family:'Jua','Pretendard',sans-serif; font-size:16px; color:var(--accent-text);
+}
+.quiz-body{
+  flex:1; display:flex; flex-direction:column; justify-content:center;
+  padding-bottom:5vh;
 }
 .q-card{
   background:var(--card); border:3px solid var(--card-edge); border-radius:32px;
@@ -556,22 +559,24 @@ img{ max-width:100%; }
       </div>
       <span class="quiz-count" id="q-count" aria-live="polite">1 / 10</span>
     </div>
-    <div class="q-card" id="q-card">
-      <span class="q-emoji" id="q-emoji" aria-hidden="true">🛋️</span>
-      <span class="q-num" id="q-num">Q1</span>
-      <h2 class="q-text" id="q-text">질문</h2>
+    <div class="quiz-body">
+      <div class="q-card" id="q-card">
+        <span class="q-emoji" id="q-emoji" aria-hidden="true">🛋️</span>
+        <span class="q-num" id="q-num">Q1</span>
+        <h2 class="q-text" id="q-text">질문</h2>
+      </div>
+      <div class="opts" role="group" aria-label="답변 선택">
+        <button type="button" class="opt" id="opt-a">
+          <span class="ab" aria-hidden="true">A</span>
+          <span class="opt-text"></span>
+        </button>
+        <button type="button" class="opt" id="opt-b">
+          <span class="ab" aria-hidden="true">B</span>
+          <span class="opt-text"></span>
+        </button>
+      </div>
+      <p class="quiz-hint">더 끌리는 쪽을 콕 눌러 주세요!</p>
     </div>
-    <div class="opts" role="group" aria-label="답변 선택">
-      <button type="button" class="opt" id="opt-a">
-        <span class="ab" aria-hidden="true">A</span>
-        <span class="opt-text"></span>
-      </button>
-      <button type="button" class="opt" id="opt-b">
-        <span class="ab" aria-hidden="true">B</span>
-        <span class="opt-text"></span>
-      </button>
-    </div>
-    <p class="quiz-hint">더 끌리는 쪽을 콕 눌러 주세요!</p>
   </section>
 
   <!-- ===== 분석 중 화면 ===== -->
