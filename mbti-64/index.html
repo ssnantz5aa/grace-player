@@ -1,0 +1,1883 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213D">
+<title>결64 — 64유형 성격 테스트</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2219%22 fill=%22%2314213D%22/><polygon points=%2232,11 50,21.5 50,42.5 32,53 14,42.5 14,21.5%22 fill=%22none%22 stroke=%22%237C3AED%22 stroke-width=%222.4%22/><polygon points=%2232,21 41,26 41,38 32,43 23,38 23,26%22 fill=%22%230D9488%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="결64 — 64유형 성격 테스트">
+<meta property="og:title" content="결64 — 나를 읽는 64가지 결">
+<meta property="og:description" content="6축 64유형 성격 테스트 · 32문항/64문항 선택 · 무료 심층 리포트 · 궁합 비교 · 결과 카드 저장">
+<meta property="og:url" content="https://ssnantz5aa.github.io/grace-player/mbti-64/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="결64 — 나를 읽는 64가지 결">
+<meta name="twitter:description" content="6축 64유형 성격 테스트 · 32문항/64문항 선택 · 심층 리포트 · 궁합 비교">
+<link rel="canonical" href="https://ssnantz5aa.github.io/grace-player/mbti-64/">
+<meta name="description" content="6가지 축, 64가지 결. 32문항 또는 64문항으로 읽는 나의 성격 결, 심층 리포트와 궁합·결과 카드 저장까지.">
+<style>
+/* ============================================================
+   결64 (GYEOL 64) — 나를 읽는 64가지 결
+   Own look: 맑은 오프화이트 종이 위, 딥네이비 잉크와 오로라 틸·라벤더.
+   유리질 카드 대신 '각인된 결(紋)'을 닮은 얇은 선과 둥근 면.
+   폰(390px) 우선 · 넓은 화면 대응 · 다크모드 자동 대응
+   ============================================================ */
+:root{
+  --bg:#F5F7FC; --bg2:#EAEFF9;
+  --ink:#14213D; --ink2:#36425F; --muted:#5F6A86;
+  --card:#FFFFFF; --card2:#F7F9FF; --line:#DFE5F2;
+  --teal:#0B8578; --teal-bright:#0D9488; --teal-soft:#D8F3EE;
+  --lav:#6425C9; --lav-bright:#7C3AED; --lav-soft:#ECE4FB;
+  --amber:#B4690E; --amber-soft:#FBEBD2;
+  --rose:#BE1D63; --rose-soft:#FBE1ED;
+  --shadow:0 12px 34px rgba(20,33,61,.09);
+  --shadow-sm:0 5px 16px rgba(20,33,61,.07);
+  --r:22px; --r-sm:14px;
+  --serif:'Hahmlet','Nanum Myeongjo','Apple SD Gothic Neo',Georgia,serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0B1020; --bg2:#0F1730;
+    --ink:#EEF2FD; --ink2:#C7CFE6; --muted:#96A1C0;
+    --card:#141C36; --card2:#101830; --line:#27324F;
+    --teal:#2DD4BF; --teal-bright:#2DD4BF; --teal-soft:#0F3634;
+    --lav:#B79CFF; --lav-bright:#B79CFF; --lav-soft:#261B47;
+    --amber:#F2B45C; --amber-soft:#3A2A12;
+    --rose:#F472B6; --rose-soft:#3B1730;
+    --shadow:0 14px 36px rgba(0,0,0,.38);
+    --shadow-sm:0 6px 18px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font-family:var(--sans);
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(13,148,136,.13), transparent 62%),
+    radial-gradient(760px 520px at -10% 12%, rgba(124,58,237,.11), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment:fixed;
+  min-height:100vh; line-height:1.6; font-size:16px;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none !important}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom));}
+.topbar{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+  max-width:760px; margin:0 auto;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 74%, transparent);
+  border-bottom:1px solid var(--line);
+  border-bottom:1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.topbar .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.01em;font-size:17px;margin-right:auto;background:none;border:0;padding:6px 2px;cursor:pointer;min-height:44px}
+.topbar .brand small{font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.12em}
+.tbtn{
+  min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line);
+  background:var(--card);
+  background:color-mix(in srgb, var(--card) 82%, transparent); font-size:13.5px; font-weight:700; color:var(--ink2);
+  cursor:pointer; transition:transform .12s ease, border-color .12s;
+}
+.tbtn:active{transform:scale(.96)}
+.tbtn.accent{border-color:transparent;background:var(--ink);color:var(--bg)}
+
+/* ---------- 공통 카드/버튼 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%; min-height:54px; padding:12px 18px; border-radius:16px;
+  border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+  font-size:16.5px; font-weight:700; letter-spacing:-.01em; cursor:pointer;
+  transition:transform .12s ease, box-shadow .15s ease, border-color .15s;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  border-color:transparent; color:#fff;
+  background:linear-gradient(135deg, #0E7C72 0%, #0D9488 48%, #6D28D9 118%);
+  box-shadow:0 10px 24px rgba(13,148,136,.28);
+}
+@media (prefers-color-scheme: dark){
+  .btn.primary{color:#06121F;background:linear-gradient(135deg,#2DD4BF 0%, #5EEAD4 46%, #B79CFF 118%);box-shadow:0 10px 24px rgba(45,212,191,.18)}
+}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:44px;font-size:14.5px;border-radius:13px;padding:8px 14px}
+.btn .arr{font-size:18px;opacity:.85}
+.foot-note{color:var(--muted);font-size:12.5px;line-height:1.65;text-align:center;margin:26px 6px 0}
+
+/* ---------- 랜딩 ---------- */
+.hero{padding:30px 4px 6px;text-align:center}
+.mark{display:inline-flex;align-items:center;justify-content:center;filter:drop-shadow(0 10px 22px rgba(13,148,136,.22))}
+.eyebrow{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;letter-spacing:.2em;color:var(--teal);}
+.hero h1{font-family:var(--serif);font-size:clamp(46px,13vw,66px);line-height:1.05;margin:6px 0 2px;letter-spacing:-.02em;font-weight:800}
+.hero .sub{font-family:var(--serif);font-size:clamp(17px,4.6vw,21px);color:var(--ink2);margin:0;font-weight:600}
+.hero .lead{max-width:520px;margin:16px auto 0;color:var(--ink2);font-size:15.5px;line-height:1.7}
+.compare-banner{
+  margin-top:18px; padding:14px 16px; border-radius:18px; text-align:left;
+  background:var(--lav-soft); border:1px solid var(--line);
+  border-color:color-mix(in srgb, var(--lav) 26%, transparent);
+  color:var(--ink); font-size:14.5px; line-height:1.55;
+}
+.compare-banner b{font-weight:800}
+.compare-banner small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+
+.axis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+@media (min-width:620px){.axis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.axis-chip{
+  background:var(--card); border:1px solid var(--line); border-radius:18px; padding:13px 14px 12px;
+  box-shadow:var(--shadow-sm); min-width:0;
+}
+.axis-chip .pair{display:flex;align-items:baseline;gap:5px;font-family:var(--serif);font-weight:800;font-size:20px;letter-spacing:.01em}
+.axis-chip .pair .l{color:var(--teal)}
+.axis-chip .pair .r{color:var(--lav)}
+.axis-chip .pair .sl{color:var(--muted);font-weight:500;font-size:14px;font-family:var(--sans)}
+.axis-chip .nm{font-size:13.5px;font-weight:800;margin-top:2px}
+.axis-chip .ds{font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px}
+
+.mode-buttons{display:flex;flex-direction:column;gap:11px;margin-top:24px}
+.mode-btn{display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;padding:15px 17px;min-height:74px;width:100%;cursor:pointer;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm);transition:transform .12s ease, border-color .15s}
+.mode-btn:active{transform:scale(.985)}
+.mode-btn.primary{border-color:transparent;background:linear-gradient(135deg,#0E7C72 0%,#0D9488 46%,#6D28D9 125%);color:#fff;box-shadow:0 12px 26px rgba(13,148,136,.28)}
+@media (prefers-color-scheme: dark){.mode-btn.primary{color:#06121F;background:linear-gradient(135deg,#2DD4BF 0%,#5EEAD4 48%,#B79CFF 120%)}}
+.mode-btn .num{font-family:var(--serif);font-weight:800;font-size:30px;line-height:1;min-width:52px;text-align:center;opacity:.95}
+.mode-btn .mtxt{flex:1;min-width:0}
+.mode-btn .mt{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.mode-btn .ms{font-size:12.5px;opacity:.82;margin-top:1px}
+.mode-btn .go{font-size:20px;opacity:.75}
+.recent-btn{margin-top:11px}
+.recent-btn .rc{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:12.5px;letter-spacing:.02em}
+.landing-links{display:flex;gap:10px;margin-top:11px}
+.landing-links .btn{flex:1}
+.section-label{display:flex;align-items:center;gap:10px;margin:30px 2px 10px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.section-label:after{content:"";height:1px;flex:1;background:var(--line)}
+
+/* ---------- 검사 ---------- */
+.quiz-head{display:flex;align-items:center;gap:10px;padding-top:18px}
+.quiz-head .qcount{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;color:var(--ink2)}
+.quiz-head .qcount b{font-size:20px;color:var(--teal);font-family:var(--serif)}
+.quiz-progress{height:7px;border-radius:99px;background:var(--line);margin:12px 2px 0;overflow:hidden}
+.quiz-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal-bright),var(--lav-bright));transition:width .28s ease}
+.q-stage{padding:26px 4px 0}
+.q-card{padding:24px 20px 22px;border-radius:26px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.q-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--teal);margin-bottom:10px}
+.q-text{font-size:clamp(21px,5.7vw,26px);line-height:1.5;font-weight:800;letter-spacing:-.015em;margin:0;color:var(--ink)}
+.q-hint{color:var(--muted);font-size:13px;margin:14px 2px 8px}
+.answers{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.ans-btn{
+  display:flex;align-items:center;gap:13px;width:100%;min-height:56px;padding:10px 16px;
+  border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:16px;font-weight:700;cursor:pointer;text-align:left;
+  transition:transform .1s ease, border-color .12s, background .12s;
+}
+.ans-btn:active{transform:scale(.985)}
+.ans-btn .pip{display:flex;gap:3px;align-items:center;height:18px;flex:0 0 auto}
+.ans-btn .pip i{display:block;width:4px;border-radius:2px;background:var(--line);height:4px}
+.ans-btn[data-lv="0"] .pip i{height:16px;background:var(--teal-bright)}
+.ans-btn[data-lv="1"] .pip i:nth-child(-n+3){height:12px;background:var(--teal-bright)}
+.ans-btn[data-lv="2"] .pip i:nth-child(2),.ans-btn[data-lv="2"] .pip i:nth-child(3){height:7px;background:var(--muted)}
+.ans-btn[data-lv="3"] .pip i:nth-child(n+2){height:12px;background:var(--lav-bright)}
+.ans-btn[data-lv="4"] .pip i{height:16px;background:var(--lav-bright)}
+.ans-btn .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--line);flex:0 0 auto;margin-left:auto}
+.ans-btn.sel{border-color:var(--teal-bright);background:var(--teal-soft)}
+.ans-btn.sel[data-lv="3"],.ans-btn.sel[data-lv="4"]{border-color:var(--lav-bright);background:var(--lav-soft)}
+.ans-btn.sel .lv-dot{background:currentColor;color:var(--teal-bright)}
+.ans-btn.sel[data-lv="3"] .lv-dot,.ans-btn.sel[data-lv="4"] .lv-dot{color:var(--lav-bright)}
+.q-anim{animation:qin .26s cubic-bezier(.2,.7,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.analyzing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52vh;gap:16px;text-align:center}
+.analyzing .spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--teal-bright);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.analyzing p{color:var(--ink2);font-weight:700;margin:0}
+.analyzing small{color:var(--muted)}
+
+/* ---------- 결과 ---------- */
+.result{padding-top:20px}
+.hero-card{padding:26px 20px 22px;border-radius:28px;text-align:center;position:relative;overflow:hidden;background:var(--card)}
+.hero-card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 240px at 50% -10%, rgba(13,148,136,.12), transparent 72%);background:radial-gradient(420px 240px at 50% -10%, color-mix(in srgb, var(--tc) 20%, transparent), transparent 72%);pointer-events:none}
+.hero-card>*{position:relative}
+.hero-card .avatar{display:flex;justify-content:center;margin-bottom:8px}
+.code-line{font-family:var(--serif);font-weight:800;font-size:clamp(34px,10vw,46px);letter-spacing:.05em;line-height:1.1;color:var(--ink)}
+.code-line .dash{color:var(--muted);font-weight:500;margin:0 2px}
+.type-title{font-size:clamp(21px,5.8vw,27px);font-weight:800;letter-spacing:-.02em;margin:8px 0 0;line-height:1.35}
+.catch{font-family:var(--serif);font-weight:600;font-size:15.5px;color:var(--ink2);margin:8px 0 0;line-height:1.55}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--ink2)}
+.pill.tc{background:var(--teal-soft);border-color:var(--line);background:color-mix(in srgb, var(--tc) 13%, var(--card));border-color:color-mix(in srgb, var(--tc) 30%, var(--line));color:var(--ink)}
+
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.action-grid .btn.span2{grid-column:1 / -1}
+
+.sec{margin-top:14px;padding:20px 18px 18px;border-radius:24px}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sec-h .no{flex:0 0 auto;font-family:var(--serif);font-weight:800;font-size:13px;color:var(--teal);border:1.5px solid var(--line);border-color:color-mix(in srgb, var(--teal) 35%, transparent);border-radius:999px;padding:2px 9px;letter-spacing:.04em}
+.sec-h h3{margin:0;font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+.sec h4{font-size:13.5px;font-weight:800;color:var(--ink2);margin:16px 0 7px;letter-spacing:.02em}
+.sec p{margin:0 0 8px;font-size:15.2px;line-height:1.72;color:var(--ink2)}
+.sec p:last-child{margin-bottom:0}
+.tone-box{border-radius:16px;padding:13px 14px;background:var(--card2);border:1px solid var(--line);margin-bottom:10px}
+.tone-box b{display:block;font-size:12.5px;font-weight:800;color:var(--teal);letter-spacing:.04em;margin-bottom:4px}
+.tone-box.alt b{color:var(--lav)}
+.tone-box p{font-size:14.8px;margin:0}
+.combo-line{border-left:3px solid var(--line);border-left-color:color-mix(in srgb, var(--tc) 55%, var(--line));padding:2px 0 2px 12px;margin-top:12px;font-size:14.6px;line-height:1.68;color:var(--ink2)}
+.combo-line b{display:block;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:.02em;margin-bottom:2px}
+.ul{margin:0;padding:0;list-style:none}
+.ul li{position:relative;padding-left:18px;margin:0 0 7px;font-size:14.8px;line-height:1.66;color:var(--ink2)}
+.ul li:before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--teal-bright);transform:rotate(45deg);opacity:.85}
+.ul.warn li:before{background:var(--amber)}
+.ul.lav li:before{background:var(--lav-bright)}
+.manual-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.manual-grid{grid-template-columns:1fr}}
+.manual-box{border-radius:16px;padding:13px 14px;border:1px solid var(--line);background:var(--card2)}
+.manual-box h5{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.02em}
+.manual-box.good h5{color:var(--teal)}
+.manual-box.bad h5{color:var(--rose)}
+.manual-box li{font-size:14px}
+
+.axes-list{margin-top:2px}
+.axis-row{padding:10px 2px}
+.axis-row + .axis-row{border-top:1px dashed var(--line)}
+.axis-top{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.axis-top .ax-name{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;margin-right:auto}
+.axis-top.row2{justify-content:space-between;margin-top:4px}
+.axis-top .l-txt b{font-size:16px;font-weight:800}
+.axis-top .r-txt b{font-size:16px;font-weight:800}
+.axis-top .l-txt{color:var(--teal)}
+.axis-top .r-txt{color:var(--lav)}
+.axis-top .pct{font-variant-numeric:tabular-nums;font-size:14px}
+.axis-top .vs{color:var(--muted);font-weight:500;font-size:12px}
+.axis-bar{position:relative;height:10px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.axis-bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--teal-bright),var(--lav-bright));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.axis-bar .mid{position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:var(--muted);background:color-mix(in srgb, var(--ink) 38%, transparent)}
+.axis-row.border .axis-bar{outline:1.5px dashed var(--amber);outline-offset:2px}
+.badge-border{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:800;vertical-align:1px}
+
+.compat-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.compat-card{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:18px;
+  border:1px solid var(--line);background:var(--card2);cursor:pointer;min-height:70px;transition:transform .12s, border-color .15s;
+}
+.compat-card:active{transform:scale(.985)}
+.compat-card .role{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.01em;white-space:nowrap}
+.role.best{background:var(--teal-soft);color:var(--teal)}
+.role.learn{background:var(--lav-soft);color:var(--lav)}
+.role.tune{background:var(--amber-soft);color:var(--amber)}
+.compat-card .cinfo{flex:1;min-width:0}
+.compat-card .cc{display:block;font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:.04em}
+.compat-card .ct{display:block;font-size:13px;color:var(--ink2);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compat-card .arrow{color:var(--muted);font-size:17px}
+
+.recap-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--line)}
+.recap-item:first-child{border-top:0;padding-top:2px}
+.recap-no{flex:0 0 auto;font-family:var(--serif);font-weight:800;font-size:14px;color:var(--muted);width:18px;padding-top:1px}
+.recap-body{flex:1;min-width:0}
+.recap-q{font-size:14.8px;line-height:1.55;font-weight:600;color:var(--ink);margin:0}
+.recap-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.recap-ans{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.recap-ans.neg{background:var(--lav-soft);color:var(--lav)}
+.recap-pole{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--ink2)}
+.recap-empty{color:var(--muted);font-size:14px;margin:0}
+
+/* 비교(compare) */
+.compare-card{border-color:var(--line);border-color:color-mix(in srgb, var(--lav) 32%, var(--line));background:var(--card);background:linear-gradient(180deg,color-mix(in srgb, var(--lav) 9%, var(--card)) 0%,var(--card) 74%)}
+.compare-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.compare-head .av{flex:0 0 auto}
+.compare-head .who{flex:1;min-width:0}
+.compare-head .who .cc{font-family:var(--serif);font-weight:800;font-size:19px;letter-spacing:.04em}
+.compare-head .who .ct{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.verdict{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 11px;border-radius:999px;background:var(--lav-soft);color:var(--lav);font-weight:800;font-size:12.5px}
+.compare-score{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+.compare-score b{font-family:var(--serif);font-size:30px;line-height:1;color:var(--ink)}
+.compare-score span{font-size:13px;color:var(--muted);font-weight:700}
+.cmp-axis{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:13.5px;color:var(--ink2);border-top:1px dashed var(--line)}
+.cmp-axis .pair{flex:0 0 auto;font-family:var(--serif);font-weight:800;font-size:15px;letter-spacing:.04em;min-width:64px}
+.cmp-axis .pair .hit{color:var(--teal)}
+.cmp-axis .pair .miss{color:var(--lav)}
+.cmp-axis p{margin:0;font-size:13.2px;line-height:1.55;color:var(--ink2)}
+.cmp-axis .res{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal);margin-left:auto}
+.cmp-axis .res.diff{background:var(--lav-soft);color:var(--lav)}
+
+.result-foot{display:flex;gap:10px;margin-top:16px}
+.result-foot .btn{flex:1}
+
+/* ---------- 모달 ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal-backdrop{position:absolute;inset:0;background:rgba(8,12,28,.55);backdrop-filter:blur(3px);animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-sheet{
+  position:relative;width:100%;max-width:760px;max-height:88vh;overflow:auto;overscroll-behavior:contain;
+  background:var(--card);border-radius:26px 26px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:0 -14px 40px rgba(0,0,0,.28);animation:up .24s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes up{from{transform:translateY(28px);opacity:.5}to{transform:none;opacity:1}}
+@media (min-width:760px){
+  .modal{align-items:center;padding:24px}
+  .modal-sheet{border-radius:26px;max-height:84vh}
+}
+.modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;position:sticky;top:-18px;padding-top:2px;background:var(--card);z-index:2}
+.modal-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;flex:1;min-width:0}
+.modal-x{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:13.5px;cursor:pointer}
+.codex-group{padding:14px 0;border-top:1px dashed var(--line)}
+.codex-group:first-child{border-top:0;padding-top:2px}
+.codex-base{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+.codex-base .bc{font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:.05em;color:var(--teal)}
+.codex-base .bn{font-size:13px;color:var(--muted);font-weight:700}
+.codex-variants{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.codex-btn{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card2);text-align:left;cursor:pointer;min-height:52px;min-width:0}
+.codex-btn:active{transform:scale(.98)}
+.codex-btn .cb{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:7px;background:var(--card);border:1px solid var(--line);color:var(--muted);letter-spacing:.03em}
+.codex-btn .cname{font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.preview-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 4px}
+.preview-top .pc{font-family:var(--serif);font-weight:800;font-size:26px;letter-spacing:.05em;margin-top:8px}
+.preview-top .pt{font-size:21px;font-weight:800;margin-top:4px;line-height:1.35}
+.preview-top .pcatch{font-family:var(--serif);color:var(--ink2);font-size:14.5px;margin-top:6px}
+.preview-sec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.preview-sec h4{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.03em}
+.preview-sec p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.preview-sec .ul li{font-size:13.8px}
+
+/* 카드 미리보기 */
+.card-preview{text-align:center}
+.card-preview img{width:100%;max-width:340px;border-radius:20px;box-shadow:var(--shadow);display:block;margin:4px auto 14px}
+.card-preview p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.share-box{width:100%;min-height:120px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-family:var(--sans);font-size:13.5px;line-height:1.6;padding:12px;resize:vertical}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:80;box-shadow:0 12px 28px rgba(0,0,0,.24);
+  max-width:86vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" id="brandBtn" aria-label="결64 처음으로"><span id="brandMarkSm"></span>결64 <small>GYEOL 64</small></button>
+  <button class="tbtn" id="codexBtnTop">유형 도감</button>
+</header>
+
+<div class="wrap">
+  <!-- ================= 랜딩 ================= -->
+  <section id="view-landing">
+    <div class="hero">
+      <span class="mark" id="brandMarkBig"></span>
+      <div class="eyebrow">6 AXES · 64 TYPES</div>
+      <h1>결64</h1>
+      <p class="sub">나를 읽는 64가지 결</p>
+      <p class="lead">여섯 가지 축이 만나 64가지 결이 됩니다. 32문항으로 빠르게, 64문항으로 정밀하게 — 나만의 결을 읽고 궁합과 심층 리포트까지 확인해 보세요.</p>
+      <div id="compareBanner" class="compare-banner" hidden></div>
+    </div>
+
+    <div class="axis-grid" id="axisGrid"></div>
+
+    <div class="mode-buttons">
+      <button class="mode-btn" id="start32">
+        <span class="num">32</span>
+        <span class="mtxt"><span class="mt">빠른 검사</span><div class="ms">약 3분 · 6축 대표 문항 32개</div></span>
+        <span class="go">→</span>
+      </button>
+      <button class="mode-btn primary" id="start64">
+        <span class="num">64</span>
+        <span class="mtxt"><span class="mt">정밀 검사</span><div class="ms">약 5분 · 6축 전 문항 64개</div></span>
+        <span class="go">→</span>
+      </button>
+      <button class="btn recent-btn" id="recentBtn" hidden></button>
+    </div>
+
+    <div class="landing-links">
+      <button class="btn ghost sm" id="codexBtn">64유형 도감 보기</button>
+    </div>
+
+    <p class="foot-note">결64는 재미와 자기 이해를 돕기 위한 독자적 6축 모델이며, 공식 MBTI 검사나 전문 심리 진단이 아닙니다.<br>16가지 기질 × 4가지 결 = 64유형</p>
+  </section>
+
+  <!-- ================= 검사 ================= -->
+  <section id="view-quiz" hidden>
+    <div class="quiz-head">
+      <button class="btn sm ghost" id="quizBack" style="width:auto">← 이전</button>
+      <div class="qcount"><b id="qNow">1</b> / <span id="qTotal">32</span></div>
+    </div>
+    <div class="quiz-progress"><i id="qBar"></i></div>
+    <div class="q-stage">
+      <div class="card q-card" id="qCard">
+        <div class="q-tag" id="qTag">QUESTION 01</div>
+        <p class="q-text" id="qText"></p>
+      </div>
+      <div class="answers" id="answers"></div>
+      <p class="q-hint">평소의 나와 가까운 쪽을 골라 주세요. 정답은 없어요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 분석 중 ================= -->
+  <section id="view-loading" hidden>
+    <div class="analyzing">
+      <div class="spin"></div>
+      <p>나의 여섯 가지 결을 읽는 중…</p>
+      <small>잠시만 기다려 주세요</small>
+    </div>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <section id="view-result" hidden>
+    <div class="result" id="resultRoot"></div>
+  </section>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="modal-x" id="modalClose">닫기</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+   결64 · 축(AXES) · 문항(BANK) · 결 조합(COMBOS)
+   100% 오리지널 문항 64개 (주축 4개×12 + 확장축 2개×8)
+   ============================================================ */
+var APP = {
+  brand: '결64',
+  brandEn: 'GYEOL 64',
+  tagline: '나를 읽는 64가지 결',
+  shareBase: 'https://ssnantz5aa.github.io/grace-player/mbti-64/'
+};
+
+var AXES = [
+  { id:'EI', name:'에너지', short:'에너지', q:'어디서 힘을 얻나요?',
+    L:{c:'E', n:'외향', d:'사람과 대화하며 기운이 차오르는 쪽'},
+    R:{c:'I', n:'내향', d:'혼자만의 시간에서 충전하는 쪽'} },
+  { id:'SN', name:'인식', short:'인식', q:'무엇을 먼저 보나요?',
+    L:{c:'S', n:'감각', d:'눈앞의 사실과 경험을 믿는 쪽'},
+    R:{c:'N', n:'직관', d:'그 너머의 의미와 가능성을 보는 쪽'} },
+  { id:'TF', name:'판단', short:'판단', q:'어떻게 결정하나요?',
+    L:{c:'T', n:'사고', d:'기준과 논리로 따져 결정하는 쪽'},
+    R:{c:'F', n:'감정', d:'마음과 관계를 먼저 헤아리는 쪽'} },
+  { id:'JP', name:'생활', short:'생활', q:'어떤 리듬으로 사나요?',
+    L:{c:'J', n:'계획', d:'순서와 계획을 세워 움직이는 쪽'},
+    R:{c:'P', n:'유연', d:'흐름에 따라 즉흥적으로 움직이는 쪽'} },
+  { id:'DC', name:'추진력', short:'추진력', q:'얼마나 빠르게 움직이나요?',
+    L:{c:'D', n:'추진형', d:'일단 부딪히고 속도를 내는 쪽'},
+    R:{c:'C', n:'차분형', d:'한 박자 쉬고 페이스를 지키는 쪽'} },
+  { id:'RS', name:'감정 반응', short:'감정 반응', q:'마음은 어떻게 회복되나요?',
+    L:{c:'R', n:'회복형', d:'빨리 털어내고 다시 일어서는 쪽'},
+    R:{c:'S', n:'섬세형', d:'깊이 느끼고 오래 마음에 담는 쪽'} }
+];
+
+/* p: 1 = 동의할수록 왼쪽(L) 기질, -1 = 동의할수록 오른쪽(R) 기질
+   s: 1 = 32문항 빠른 검사에 포함 (주축 3정+3역 = 6, 확장축 2정+2역 = 4) */
+var BANK = {
+  EI: [
+    { t:'모르는 사람이 많은 자리에서도 먼저 말을 걸어 대화를 여는 편이다.', p:1, s:1 },
+    { t:'좋아하는 일이어도 사람을 많이 상대하면 기운이 금세 빠진다.', p:-1, s:1 },
+    { t:'기분 좋은 일이 생기면 누군가에게 바로 말하고 싶어진다.', p:1, s:1 },
+    { t:'전화보다는 메시지로 천천히 주고받는 쪽이 편하다.', p:-1, s:1 },
+    { t:'생각이 떠오르면 말하면서 정리하는 편이라 대화 중에 답이 나온다.', p:1, s:1 },
+    { t:'사람들과 즐겁게 어울린 뒤에도 혼자 충전할 시간이 있어야 다음 약속이 가능하다.', p:-1, s:1 },
+    { t:'하루 종일 혼자 있으면 사람들을 만나지 않아 답답해진다.', p:1 },
+    { t:'머릿속에서 정리될 때까지 생각을 혼자 곱씹는 시간이 꼭 필요하다.', p:-1 },
+    { t:'새로운 사람을 만나면 어떤 사람인지 궁금해서 질문을 이어 간다.', p:1 },
+    { t:'질문이 떠올라도 다 정리될 때까지 입을 열지 않는다.', p:-1 },
+    { t:'모임에서 처음 보는 사람과도 금세 친해져 연락처를 주고받는다.', p:1 },
+    { t:'모임이 끝나고 집에 돌아오면 혼자만의 조용한 시간이 꼭 필요하다.', p:-1 }
+  ],
+  SN: [
+    { t:'눈앞의 사실보다 그 너머에 있을 이유나 의미를 먼저 찾는다.', p:-1, s:1 },
+    { t:'설명을 들으면 바로 현실에 적용할 수 있는 구체적인 방법이 궁금하다.', p:1, s:1 },
+    { t:'대화하다 보면 아이디어가 꼬리를 물고 다른 주제로 뻗어 나간다.', p:-1, s:1 },
+    { t:'실제로 겪은 일을 자세하고 순서대로 기억하는 편이다.', p:1, s:1 },
+    { t:'만약에… 같은 상상 속 상황을 그려 보는 게 재미있다.', p:-1, s:1 },
+    { t:'계획을 세울 때는 예전에 써 봤던 검증된 방법을 따르는 편이다.', p:1, s:1 },
+    { t:'사소한 풍경이나 말 한마디에서 문득 새로운 생각이 떠오른다.', p:-1 },
+    { t:'추상적인 이야기보다 몸으로 느낄 수 있는 생생한 경험이 더 와닿는다.', p:1 },
+    { t:'같은 경험을 해도 남들이 지나치는 것에서 유별난 의미를 찾아낸다.', p:-1 },
+    { t:'지금 하는 일이 앞으로 어떻게 이어질지 큰 그림을 그려 보며 생각한다.', p:-1 },
+    { t:'살림이나 업무 도구는 직접 써 보고 편한지 따져서 고른다.', p:1 },
+    { t:'세세한 숫자나 날짜, 약속 같은 것을 꼼꼼히 챙겨 기억한다.', p:1 }
+  ],
+  TF: [
+    { t:'결정을 내릴 때는 감정보다 사실과 기준을 먼저 따져 본다.', p:1, s:1 },
+    { t:'누군가 다쳤다는 소식을 들으면 그 사람 입장부터 먼저 떠오른다.', p:-1, s:1 },
+    { t:'조언을 구하면 위로보다는 해결책부터 정리해서 말하는 편이다.', p:1, s:1 },
+    { t:'싸웠을 때도 논리적으로 이기는 것보다 서로의 마음이 풀리는 게 중요하다.', p:-1, s:1 },
+    { t:'어떤 일을 평가할 때 좋고 나쁨의 기준이 명확해야 속이 편하다.', p:1, s:1 },
+    { t:'분위기가 싸늘해졌을 때 먼저 부드럽게 화해의 말을 건네는 쪽이다.', p:-1, s:1 },
+    { t:'상대의 의견이 논리적으로 맞지 않으면 분위기가 어색해도 짚고 넘어간다.', p:1 },
+    { t:'내가 세운 원칙보다 사람 사이의 정을 우선해서 유연하게 바꾸곤 한다.', p:-1 },
+    { t:'상대가 감정적으로 화를 내도 일단 무엇이 문제인지 차분히 분석하려 한다.', p:1 },
+    { t:'거절해야 할 때는 상대가 상처받을 수 있어도 분명하게 말하는 편이다.', p:1 },
+    { t:'내 의견이 맞아도 상대가 힘들어하면 어떻게 말할지 한참 고민한다.', p:-1 },
+    { t:'함께한 사람들이 즐거워하면 나도 덩달아 기분이 좋아진다.', p:-1 }
+  ],
+  JP: [
+    { t:'여행을 가기 전에 일정과 경로를 미리 정리해 둬야 마음이 놓인다.', p:1, s:1 },
+    { t:'계획을 짜 두어도 현장에서 더 재미있는 선택이 보이면 바로 바꾼다.', p:-1, s:1 },
+    { t:'해야 할 일은 마감 전에 미리 끝내고 여유를 두는 편이다.', p:1, s:1 },
+    { t:'마감이 닥쳐야 집중력이 살아나서 막판에 힘을 내는 타입이다.', p:-1, s:1 },
+    { t:'물건이 놓인 자리나 일하는 순서가 어지러우면 일단 정리부터 한다.', p:1, s:1 },
+    { t:'여러 일을 동시에 벌여 놓고도 그때그때 흐름을 따라 움직인다.', p:-1, s:1 },
+    { t:'약속한 시간에는 늦지 않으려고 넉넉히 일찍 출발한다.', p:1 },
+    { t:'일정이 빽빽하게 정해져 있으면 숨이 막혀 여백을 두고 싶어진다.', p:-1 },
+    { t:'장바구니나 할 일 목록을 쓰고 하나씩 지워 나갈 때 쾌감을 느낀다.', p:1 },
+    { t:'하루 계획에 없던 일이 끼어들면 짜증이 나고 순서를 다시 짜게 된다.', p:1 },
+    { t:'쇼핑할 때도 미리 정한 목록 없이 둘러보다 끌리는 걸 담는다.', p:-1 },
+    { t:'여행 짐도 출발 직전에 허둥지둥 챙기는 편이다.', p:-1 }
+  ],
+  DC: [
+    { t:'하겠다고 마음먹으면 머뭇거리지 않고 바로 행동으로 옮긴다.', p:1, s:1 },
+    { t:'급한 일일수록 한 박자 쉬어 가며 차분히 순서를 정리한다.', p:-1, s:1 },
+    { t:'기회가 보이면 완벽할 때까지 기다리기보다 일단 부딪혀 본다.', p:1, s:1 },
+    { t:'큰 결정 앞에서는 충분히 숙고한 뒤에 움직이는 편이다.', p:-1, s:1 },
+    { t:'대화하다가도 "그럼 지금 해 보자"며 속도를 올리는 쪽이다.', p:1 },
+    { t:'주변에서 다급하게 재촉해도 내 속도를 지키며 해 나간다.', p:-1 },
+    { t:'원하는 목표가 생기면 주변에도 에너지를 불어넣어 함께 달리게 한다.', p:1 },
+    { t:'목표가 있어도 지치지 않을 만큼의 페이스를 먼저 챙긴다.', p:-1 }
+  ],
+  RS: [
+    { t:'일이 잘 안 풀려도 기분을 금방 끌어올려 다음 일로 넘어간다.', p:1, s:1 },
+    { t:'사소한 표정 변화나 말투에서도 상대의 기분을 예민하게 읽어 낸다.', p:-1, s:1 },
+    { t:'힘든 일이 생기면 맛있는 걸 먹거나 푹 자고 나면 금세 털어낸다.', p:1, s:1 },
+    { t:'하루 일을 끝내고도 낮에 들은 말들이 마음에 남아 오래 곱씹는다.', p:-1, s:1 },
+    { t:'지적을 받아도 "고칠 점을 알려 줬다"고 담담히 받아들인다.', p:1 },
+    { t:'분위기가 가라앉으면 내가 무슨 말을 잘못했는지 혼자 돌아보게 된다.', p:-1 },
+    { t:'상대의 무심한 말 한마디도 금세 잊고 크게 오래 끌지 않는다.', p:1 },
+    { t:'영화나 글, 음악 같은 것에 깊이 몰입해 감정이 오래 남는다.', p:-1 }
+  ]
+};
+
+/* 확장 2축의 4가지 조합: 추진력(D/C) × 감정 반응(R/S) */
+var COMBOS = {
+  DR: {
+    key:'DR', d:'D', r:'R', label:'불꽃 추진 · 단단한 회복', short:'불꽃 추진형',
+    driveName:'추진형 D', reactName:'회복형 R',
+    attack:'결정이 나면 언제 할까보다 지금 바로가 먼저 나와요. 완벽한 준비를 기다리기보다 일단 부딪혀 보고, 부딪히며 고쳐 나가는 쪽이에요.',
+    heart:'아쉬움이나 서운함도 금방 툴툴 털어내는 편이에요. 그래서 다음엔 어쩌지 하고 관심이 빨리 다음으로 옮겨 가요.',
+    love:'마음이 움직이면 표현도 빠르고, 다툰 뒤에도 먼저 문을 두드리는 쪽이에요. 다만 감정을 너무 빨리 넘겨 버리면 상대는 아직 마음이 정리되지 않았을 수 있어요.',
+    recover:'몸을 움직이거나 새로운 일을 시작하는 게 가장 빠른 회복제예요. 짧게라도 몸을 쓰고 나면 기운이 금세 돌아와요.',
+    risk:'속도를 내다 지친 사람의 속도를 놓치기 쉬워요. 한 번쯤 괜찮아? 하고 물어보는 여유가 큰 힘이 돼요.'
+  },
+  DS: {
+    key:'DS', d:'D', r:'S', label:'불꽃 추진 · 섬세한 감수성', short:'불꽃 섬세형',
+    driveName:'추진형 D', reactName:'섬세형 S',
+    attack:'생각이 정리되기 전에 발이 먼저 나가는 추진력이 있어요. 시작이 빠르고 기회가 보이면 일단 부딪혀 봐요.',
+    heart:'겉으로는 씩씩해 보여도 속마음은 여리고 섬세해요. 상대의 말투와 표정을 곱게 읽고, 혼자 조용히 되새기며 마음을 삭이는 편이에요.',
+    love:'좋아하는 마음은 빠르고 뜨겁게 표현하지만, 상대의 무심한 한마디에 오래 상처받기도 해요. 솔직하게 그 말이 마음에 걸렸어 하고 말해 두는 게 서로를 지켜요.',
+    recover:'혼자만의 조용한 시간에 좋아하는 음악이나 글에 잠깐 잠기는 게 회복법이에요. 감정을 억지로 넘기지 말고 일기처럼 흘려 써 보세요.',
+    risk:'추진하는 힘과 여린 마음 사이에서 스스로가 헷갈릴 때가 있어요. 빠르게 결정하고, 천천히 마음을 돌보세요.'
+  },
+  CR: {
+    key:'CR', d:'C', r:'R', label:'느긋한 걸음 · 단단한 회복', short:'차분 회복형',
+    driveName:'차분형 C', reactName:'회복형 R',
+    attack:'서두르기보다 흐름을 읽으며 한 박자 쉬어 가는 사람이에요. 결정이 느려 보여도 한번 정하면 흔들림 없이 오래 밀고 가요.',
+    heart:'마음의 파도가 잦아들 때까지 기다릴 줄 알아요. 서운함이 있어도 툭툭 털어내고 다시 평온을 찾아내는 회복탄력이 있어요.',
+    love:'마음을 서서히 여는 만큼 한번 열면 오래오래 곁에 두는 편이에요. 상대가 급하게 다가오면 잠시 숨을 고를 시간을 주세요.',
+    recover:'규칙적인 산책, 충분한 잠, 좋아하는 차 한 잔처럼 매일의 리듬을 지키는 게 가장 잘 맞아요. 서두르지 않고 천천히 회복해요.',
+    risk:'괜찮은 척 넘기다 마음을 놓칠 수 있어요. 천천히라도 지금 느낌을 한 줄 남겨 두세요.'
+  },
+  CS: {
+    key:'CS', d:'C', r:'S', label:'느긋한 걸음 · 고운 감수성', short:'차분 섬세형',
+    driveName:'차분형 C', reactName:'섬세형 S',
+    attack:'결정 전에 충분히 따져 보고, 서두르라는 말에도 자기 속도를 지키는 차분함이 있어요. 빠르게 밀기보다 안전하게 가는 쪽을 택해요.',
+    heart:'작은 표정 변화도 놓치지 않을 만큼 감수성이 섬세하고, 감정이 오래 마음에 남아요. 조용한 곳에서 혼자 정리하는 시간이 꼭 필요해요.',
+    love:'마음을 표현하기까지 시간이 걸리지만, 한 사람에게 깊고 오래 집중하는 편이에요. 상대가 기다려 준다는 걸 알면 마음이 천천히 열려요.',
+    recover:'조용한 공간에서 좋아하는 음악, 산책, 글쓰기처럼 혼자 감각을 가다듬는 시간이 회복약이에요. 잠들기 전 떠오른 생각은 종이에 내려놓아 보세요.',
+    risk:'상대의 말을 혼자 오래 해석하며 마음이 지칠 수 있어요. 그냥 물어보기가 생각보다 많은 걸 지워 줘요.'
+  }
+};
+
+/* 6축 비교(궁합) 문장: 같은 편일 때 / 엇갈릴 때 */
+var CMP_TEXT = {
+  EI: {
+    sameL:'둘 다 사람과 어울릴 때 에너지가 차올라요. 함께 있으면 대화가 끊이지 않는 사이예요.',
+    sameR:'둘 다 조용한 충전 시간이 필요해요. 말없이 곁에 있어도 편안한 사이예요.',
+    diff:'한쪽은 대화로, 한쪽은 혼자만의 시간으로 충전해요. 만난 뒤 각자의 여백을 존중해 주세요.'
+  },
+  SN: {
+    sameL:'둘 다 현실적인 사실과 구체적인 경험을 믿어요. 실질적인 이야기가 잘 통해요.',
+    sameR:'둘 다 아이디어와 가능성, 의미 이야기에 잘 통하죠. 상상력을 주고받아요.',
+    diff:'한쪽은 구체적인 사실을, 한쪽은 큰 그림을 먼저 봐요. 왜 그렇게 생각했는지 물어보면 이야기가 깊어져요.'
+  },
+  TF: {
+    sameL:'둘 다 차분히 기준과 사실로 풀어 가는 편이에요. 문제 해결이 빠른 사이예요.',
+    sameR:'둘 다 서로의 마음을 먼저 살펴요. 따뜻한 말이 잘 오가는 사이예요.',
+    diff:'한쪽은 해결을, 한쪽은 공감을 먼저 원해요. 위로 먼저, 조언은 나중을 기억해요.'
+  },
+  JP: {
+    sameL:'둘 다 계획이 있어야 마음이 편안해요. 일정과 약속이 척척 맞아요.',
+    sameR:'둘 다 즉흥적인 흐름을 즐겨요. 함께 즉흥 여행을 떠나도 잘 굴러가요.',
+    diff:'계획형과 즉흥형이 만나면 일정 조율이 관건이에요. 큰 틀만 정하고 여백을 남겨 보세요.'
+  },
+  DC: {
+    sameL:'둘 다 빠르게 움직여요. 추진력이 두 배가 되어 일이 술술 굴러가요.',
+    sameR:'둘 다 신중하게 속도를 맞춰요. 서두르지 않아 편안한 사이예요.',
+    diff:'추진형과 차분형이에요. 결정 속도의 차이를 서로의 장점으로 보면 좋아요.'
+  },
+  RS: {
+    sameL:'둘 다 감정을 빨리 털어내는 편이라 가벼워요. 다툰 뒤에도 금방 회복돼요.',
+    sameR:'둘 다 섬세한 감수성으로 서로를 세심히 읽어요. 마음이 잘 통하는 사이예요.',
+    diff:'회복형과 섬세형이에요. 한쪽은 빨리 넘기고 한쪽은 오래 곱씹어요. 기다려 주는 말 한마디가 큽니다.'
+  }
+};
+
+
+/* ============================================================
+   결64 · 16가지 기질(BASE) × 4가지 결(COMBOS) = 64유형
+   각 기질의 깊은 해설 + 확장 조합의 제목·캐치프레이즈로 64유형 모두 고유하게 구성
+   ============================================================ */
+var BASE_ORDER = ['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
+
+var BASE = {
+  ISTJ: {
+    code:'ISTJ', base:'묵직한 원칙의 수호자', color:'#2E5E8C', color2:'#8FC2EA', shape:0,
+    keywords:['신뢰','꼼꼼함','책임감'],
+    one:'한번 맡은 일은 약속한 날짜에 반드시 끝내는 든든한 사람',
+    outer:'겉으로는 차분하고 말수가 적지만, 맡은 일에는 누구보다 단단한 책임감을 보여요. 약속과 규칙을 가볍게 여기지 않고 해야 할 일을 순서대로 척척 해내죠.',
+    inner:'속으로는 이 일이 제대로 흘러가고 있나 하고 늘 점검하고 있어요. 틀리지 않으려고 미리 여러 번 확인하는 신중함이 있고, 일을 매듭지으면 조용히 스스로를 칭찬한답니다.',
+    work:'계획을 세우고 하나씩 정리해 가며 일할 때 가장 안정적으로 힘을 내요. 자료와 근거가 갖춰진 일에서 신뢰를 얻어요.',
+    strengths:['디테일을 놓치지 않는 꼼꼼함','약속한 기한을 지키는 책임감','감정에 휘둘리지 않는 안정적인 판단'],
+    traps:['새 방식보다 익숙한 방식을 고집하다 기회를 놓칠 수 있어요','확인하지 않으면 불안해져 일을 혼자 떠안기 쉬워요','표현이 짧아 차갑게 보일 수 있어요'],
+    love:'좋아하는 마음을 화려한 말보다 챙김과 행동으로 보여줘요. 상대의 일상을 기억하고 필요한 것을 미리 준비해 두는 편이에요.',
+    loveTips:['고마운 마음은 말로도 꼭 표현해 주세요. 상대는 말로 확인받을 때 안심해요.','갑작스러운 변화보다 미리 알려 주고 함께 계획을 세우면 사이가 한결 부드러워요.'],
+    signs:['평소보다 말수가 확 줄고 짧게 답해요','해야 할 일 목록을 몇 번이고 다시 쓰며 확인해요'],
+    recover:['주변을 정리하고 손에 잡히는 작은 일 하나를 끝내면 마음이 가라앉아요','혼자 조용히 산책하거나 따뜻한 차 한 잔을 마시며 생각을 정리해 보세요'],
+    good:['시간 약속을 지키고 바뀌면 미리 알려 줘요','고맙다는 마음을 말로 구체적으로 해 줘요','갑작스러운 변수는 미리 공유해 줘요'],
+    bad:['약속 시간을 어기거나 마음대로 바꾸기','대충 넘어가고 확인을 건너뛰기','속마음을 말하지 않고 알아서 알아주길 기대하기'],
+    titles:{DR:'불꽃을 품은 강철 파수꾼',DS:'고요히 타오르는 등불지기',CR:'흔들림 없는 대지의 등대',CS:'세밀하게 새기는 기록 장인'},
+    catches:{DR:'한번 정한 길, 밀고 나가 끝을 본다',DS:'단단한 원칙, 그 안에 여린 마음',CR:'느긋하게, 그러나 반드시 해낸다',CS:'작은 약속 하나까지 오래 지킨다'}
+  },
+  ISFJ: {
+    code:'ISFJ', base:'다정한 살림의 손길', color:'#4F8A72', color2:'#A9D9BD', shape:1,
+    keywords:['다정함','살뜰함','헌신'],
+    one:'곁에 있는 사람의 작은 필요까지 먼저 알아채는 따뜻한 사람',
+    outer:'겉으로는 온순하고 조용해 보이지만, 챙겨야 할 사람이 생기면 누구보다 꼼꼼하고 부지런해져요. 분위기를 살피고 필요한 것을 슬그머니 준비해 두는 손길이 따뜻해요.',
+    inner:'속으로는 나도 챙김받고 싶다는 마음을 조용히 품고 있어요. 섭섭함이 쌓여도 참다가 한 번에 터지거나, 혼자 조용히 서운해하기도 해요.',
+    work:'정해진 틀 안에서 사람들의 빈틈을 채워 주는 역할에 강해요. 뒤에서 조용히 판을 매끄럽게 만드는 사람이에요.',
+    strengths:['사람의 필요를 먼저 알아채는 세심함','맡은 자리를 오래 지키는 꾸준함','갈등을 부드럽게 녹이는 포근함'],
+    traps:['거절을 잘 못 해 일을 떠안다 지칠 수 있어요','서운함을 참다가 갑자기 마음이 닫힐 수 있어요','자신보다 남을 먼저 챙기다 정작 자신을 잊어요'],
+    love:'좋아하는 사람의 취향과 일상을 세세히 기억하고, 조용히 챙겨 주는 방식으로 사랑을 표현해요.',
+    loveTips:['서운한 마음은 작을 때 말로 꺼내 보세요. 참아 두면 상대는 모릅니다.','받은 만큼 표현을 기대하기보다 이런 건 좋아 하고 원하는 바를 알려 주세요.'],
+    signs:['평소보다 부쩍 조용해지고 혼자 뒷정리를 해요','작은 부탁도 내가 다 해야 하나 하고 지쳐요'],
+    recover:['좋아하는 음식을 만들거나 집 안을 포근하게 정리하면 마음이 채워져요','나를 소홀히 하지 않는 사람과의 짧은 수다로 기운을 돌려보세요'],
+    good:['챙긴 것을 알아봐 주고 고맙다고 말해 주세요','원하는 것을 물어보고 함께 나눠요','다정한 말 한마디와 작은 선물이 큰 힘이 돼요'],
+    bad:['한 사람에게 너무 많은 걸 당연하게 기대하기','고마움을 표현하지 않고 당연하게 넘기기','큰소리로 다그치거나 무심하게 굴기'],
+    titles:{DR:'앞으로 나서는 다정한 수호자',DS:'마음을 살피는 포근한 울타리',CR:'오래 빛나는 살뜰한 정원사',CS:'결을 읽는 섬세한 살림꾼'},
+    catches:{DR:'필요한 곳이 보이면 조용히 앞장선다',DS:'다친 마음 하나도 그냥 지나치지 않는다',CR:'묵묵히, 오래, 곁을 지킨다',CS:'말하지 않아도 필요한 것을 먼저 챙긴다'}
+  },
+  INFJ: {
+    code:'INFJ', base:'깊은 물결의 통찰자', color:'#6B5CA5', color2:'#B9ACEA', shape:2,
+    keywords:['통찰','깊이','이상'],
+    one:'사람과 세상의 결을 깊이 읽어 내는 조용한 통찰자',
+    outer:'겉으로는 부드럽고 조신해 보여요. 사람에게 온기를 먼저 건네고, 분위기를 조용히 살피며 모두가 편해지도록 신경 써요.',
+    inner:'속으로는 사람과 세상의 이면을 깊이 읽어 내는 통찰이 자라요. 이게 정말 옳은가 하고 스스로에게 끊임없이 묻고, 마음에 그린 이상을 조용히 좇아요.',
+    work:'단순 반복보다 사람과 의미가 담긴 일에서 몰입이 살아나요. 한번 마음이 가면 끝까지 파고드는 힘이 있어요.',
+    strengths:['사람 마음의 결을 읽어내는 통찰','한번 정한 뜻을 지키는 내적 신념','긴 호흡으로 깊이 파고드는 집중력'],
+    traps:['머릿속 이상과 현실의 차이에 혼자 지칠 수 있어요','상대가 나를 다 알리라 기대하다 실망하기 쉬워요','혼자 다 감당하려고 문을 닫아 버릴 수 있어요'],
+    love:'상대의 내면 깊이까지 닿고 싶어 하는 편이에요. 겉모습보다 이 사람과 마음이 통하는가를 중시해요.',
+    loveTips:['알아줘 하고 기대하기보다 이런 마음이야 하고 직접 말해 주세요','혼자 마음을 정리하는 시간이 필요하면 그걸 솔직하게 설명해 주세요'],
+    signs:['갑자기 연락을 끊고 혼자 깊은 생각에 잠겨요','평소의 배려가 사라지고 차갑게 정리하려 들어요'],
+    recover:['조용한 자연이나 사색할 공간에서 혼자 생각을 정리할 때 회복돼요','마음이 담긴 글을 쓰거나 좋아하는 음악에 잠깐 빠져 보세요'],
+    good:['진심 어린 말과 솔직한 감정을 나눠 주세요','혼자만의 시간을 이해해 주세요','작은 약속이라도 지켜 신뢰를 쌓아 주세요'],
+    bad:['겉으로만 맞장구치다 뒤에서 다른 말 하기','지나치게 사적인 영역을 파고들기','경솔하게 사람을 함부로 평가하기'],
+    titles:{DR:'불꽃처럼 타오르는 예언자',DS:'별빛처럼 여린 마음의 안내자',CR:'잔잔한 호수 같은 지혜의 샘',CS:'이슬처럼 맑은 영혼의 기록자'},
+    catches:{DR:'마음속 불씨를 세상에 꺼내 불을 지핀다',DS:'깊이 느끼고, 더 깊이 위로한다',CR:'고요히 들여다보며 본질을 꿰뚫는다',CS:'작은 떨림도 놓치지 않고 마음에 담는다'}
+  },
+  INTJ: {
+    code:'INTJ', base:'설계하는 밤의 전략가', color:'#263A63', color2:'#7E97CF', shape:3,
+    keywords:['전략','독립','설계'],
+    one:'머릿속에 이미 다음 수를 그려 두는 밤의 설계자',
+    outer:'겉으로는 무심하고 단단해 보여요. 말은 필요한 만큼만 하고, 일정한 기준과 논리로 세상을 정리해 두죠.',
+    inner:'속으로는 멀리 내다보는 설계도가 끊임없이 돌아가요. 더 나은 방법은 없을까 하고 끝없이 고민하고, 한번 세운 목표는 조용히, 집요하게 밀고 가요.',
+    work:'목표가 정해지면 큰 그림을 먼저 그리고, 필요한 자원과 순서를 계산해서 움직여요. 혼자서도 판을 오래 끌고 가는 능력이 있어요.',
+    strengths:['큰 그림을 그리는 전략적 사고','흔들리지 않고 밀고 가는 자기 주도력','불필요한 것을 덜어내는 결단력'],
+    traps:['내 방법이 맞다며 다른 의견을 밀어낼 수 있어요','감정 표현이 적어 무심하다는 오해를 받기 쉬워요','완벽을 기다리다 시작이 늦어질 수 있어요'],
+    love:'좋아하는 사람에게는 유난히 다정하고 장기적으로 함께할 계획을 조용히 세우는 편이에요.',
+    loveTips:['말보다 행동인 만큼 가끔은 마음을 말로도 꺼내 주세요','상대가 감정을 토로할 때는 해결책보다 공감을 먼저 건네보세요'],
+    signs:['말수가 줄고 냉정하게 정리하려 들어요','평소보다 더 통제하려 하고 사람을 멀리해요'],
+    recover:['혼자 도구나 전략을 정리하듯 머리를 쓰면 오히려 회복돼요','깊은 잠이나 규칙적인 운동으로 머리를 비워 보세요'],
+    good:['핵심만 짧고 명확하게 말해 주세요','결정을 존중하고 자율성을 보장해 주세요','감정보다 이유와 논리로 설득해 주세요'],
+    bad:['감정으로 다그치거나 몰아붙이기','말 바꾸기와 비효율적인 회의 반복','조용히 계획을 무시하고 마음대로 바꾸기'],
+    titles:{DR:'번개처럼 기획하는 설계자',DS:'날카롭게 벼린 고독한 지휘자',CR:'스스로 빛나는 북극성 전략가',CS:'정밀하게 조율하는 밤의 건축가'},
+    catches:{DR:'그리는 순간, 목표를 향해 돌진한다',DS:'겉은 차갑게, 속은 누구보다 치열하게',CR:'멀리 보고, 흔들리지 않고 밀고 간다',CS:'흔들리는 세상에서도 자기 기준을 지킨다'}
+  },
+  ISTP: {
+    code:'ISTP', base:'말없는 장인의 손', color:'#3F6E73', color2:'#8CC3C6', shape:4,
+    keywords:['손재주','현실','쿨함'],
+    one:'말보다 손을 먼저 움직여 문제를 해결하는 조용한 장인',
+    outer:'겉으로는 과묵하고 쿨해 보여요. 말보다 몸으로 익힌 감각과 행동으로 주변의 문제를 척척 해결하죠.',
+    inner:'속으로는 어떻게 하면 더 잘 굴러갈까 하는 호기심이 가득해요. 규칙보다 원리를 먼저 파고들고, 필요하면 바로 손을 대 고쳐요.',
+    work:'직접 만지고 부딪히며 익히는 방식에 강해요. 이론보다 현장에서 답을 찾는 실천가예요.',
+    strengths:['상황을 빠르게 파악하는 순발력','손으로 직접 해결하는 실전 감각','감정에 휩쓸리지 않는 침착함'],
+    traps:['관심 없는 일에는 시큰둥해지기 쉬워요','설명을 귀찮아해 오해를 부를 수 있어요','위험한 순간에 무모하게 뛰어들 수 있어요'],
+    love:'말로 애정을 표현하기보다 함께 무언가를 하거나 챙겨 주는 행동으로 마음을 보여요.',
+    loveTips:['주기적으로 좋아해 같은 짧은 말 한마디를 더해 보세요','상대가 말을 걸 때 잠깐 손을 멈추고 눈을 맞춰 주세요'],
+    signs:['혼자 어디론가 나가거나 위험한 걸 하고 싶어져요','대화를 끊고 시큰둥하게 반응해요'],
+    recover:['몸을 쓰거나 뭔가를 만지고 고치면 스트레스가 풀려요','좋아하는 취미에 혼자 몰입해 보세요'],
+    good:['직접 해 보고 느끼게 해 주세요','군더더기 없이 핵심만 말해 주세요','혼자 있는 시간을 편하게 내어 주세요'],
+    bad:['감정을 길게 설명하라고 몰아붙이기','말로만 조종하려 들기','꼬치꼬치 캐묻기'],
+    titles:{DR:'현장을 가르는 번개의 손',DS:'조용히 날을 세우는 감각파',CR:'흐르는 물처럼 유연한 해결사',CS:'소리 없이 완성하는 명장'},
+    catches:{DR:'고민할 시간에 손부터 움직인다',DS:'말 대신 손끝으로 마음을 표현한다',CR:'어디서든 자기 페이스로 판을 푼다',CS:'보고, 만지고, 조용히 완성한다'}
+  },
+  ISFP: {
+    code:'ISFP', base:'조용히 피어나는 예술혼', color:'#C47A5A', color2:'#EFB79C', shape:5,
+    keywords:['감성','자유','순수'],
+    one:'마음이 가는 대로 조용히 자기 색을 칠하는 예술혼',
+    outer:'겉으로는 부드럽고 조용하지만, 마음에 드는 것 앞에서는 누구보다 솔직하고 열정적이에요. 자기만의 취향과 분위기를 소중히 여겨요.',
+    inner:'속으로는 섬세한 감각과 진한 감정이 흐르고 있어요. 말로 다 설명할 수 없는 느낌을 오래 마음에 담고, 소중한 것에는 한없이 다정해요.',
+    work:'정해진 형식보다 자기만의 감각을 발휘할 수 있는 일에서 빛나요. 분위기와 완성도를 섬세하게 다뤄요.',
+    strengths:['분위기와 감각을 읽는 섬세함','좋아하는 것에 대한 진한 몰입','상대의 기분을 편안하게 만드는 온기'],
+    traps:['추상적인 계획이나 다그침에 지치기 쉬워요','상처를 혼자 삭이다가 마음을 닫아요','마음 내키지 않으면 일을 미루기 쉬워요'],
+    love:'좋아하는 마음을 조용히 그러나 깊게 표현해요. 함께하는 순간의 분위기와 감각을 중요하게 여겨요.',
+    loveTips:['마음을 말로 표현하는 연습을 조금씩 해 보세요','상대가 바쁘게 몰아붙여도 내 시간이 필요해 하고 차분히 말해 보세요'],
+    signs:['말수가 줄고 혼자만의 세계로 숨어요','평소 좋아하던 것에도 흥미가 뚝 떨어져요'],
+    recover:['좋아하는 음악, 그림, 풍경 속에서 혼자 감각을 깨울 때 회복돼요','산책이나 손으로 만지는 취미로 마음을 가다듬어 보세요'],
+    good:['자기만의 속도와 취향을 존중해 주세요','분위기 좋은 공간에서 편하게 함께해 주세요','진심 어린 칭찬 한마디를 건네 주세요'],
+    bad:['감정을 무시하고 효율만 따지기','큰 소리로 다그치거나 비난하기','자기 취향을 함부로 깎아내리기'],
+    titles:{DR:'붓끝으로 내달리는 자유인',DS:'모래 위에 남는 섬세한 발자국',CR:'햇살처럼 느긋한 풍경 수집가',CS:'물빛에 번지는 고운 감성'},
+    catches:{DR:'느낀 순간, 바로 그려 낸다',DS:'상처도 예쁨으로 바꿔 내는 마음',CR:'좋은 순간을 오래 곁에 두고 산다',CS:'작고 여린 것에서 세상을 읽는다'}
+  },
+  INFP: {
+    code:'INFP', base:'별을 줍는 몽상가', color:'#8C6CC0', color2:'#CDB8F0', shape:6,
+    keywords:['이상','공감','몽상'],
+    one:'마음속에 오래된 별과 이야기를 품은 다정한 몽상가',
+    outer:'겉으로는 조용하고 부드러워 보여요. 사람에게 해를 끼치지 않으려 애쓰고, 조용한 말 한마디에도 마음을 담는 편이에요.',
+    inner:'속으로는 세상의 모든 것에 의미를 붙이는 방대한 세계가 있어요. 이게 정말 내가 원하는 것인가를 끊임없이 묻고, 마음에 그린 이상을 위해 조용히 버텨요.',
+    work:'자기 뜻과 맞는 일이면 밤을 새워서도 몰입해요. 정해진 틀에서 억지로 시키는 일은 힘들어요.',
+    strengths:['사람과 이야기에서 의미를 길어 올리는 공감력','가장 여린 곳을 알아보는 다정함','마음에 새긴 가치를 지키는 끈기'],
+    traps:['현실과 이상의 차이에 혼자 상처받기 쉬워요','마음에 안 드는 일은 미루거나 회피할 수 있어요','거절을 못 해 마음이 지치기 쉬워요'],
+    love:'좋아하는 사람에게 상상할 수 없을 만큼 깊고 다정하게 마음을 쏟아요. 서로의 내면을 나누는 걸 사랑의 전부처럼 여겨요.',
+    loveTips:['마음속 시나리오를 기대하지 말고 실제로 물어보고 말해 보세요','상처받았을 때 숨지 말고 그때 나는 이런 마음이었어 하고 표현해 보세요'],
+    signs:['혼자 깊은 생각에 잠기고 연락을 피해요','평소보다 더 비관적으로 세상을 바라봐요'],
+    recover:['좋아하는 글, 음악, 산책처럼 혼자 감정을 정리하는 시간이 회복에 좋아요','마음에 떠오른 생각을 글로 적어 보내면 한결 가볍습니다'],
+    good:['진심으로 들어주고 판단하지 않아 주세요','서툰 표현에도 재촉하지 말고 기다려 주세요','작은 성의와 상징적인 선물을 마음으로 받아 주세요'],
+    bad:['감정을 별것도 아닌 일로 치부하기','큰소리로 다그치고 규칙으로 옥죄기','진심 없는 말로 가볍게 약속하기'],
+    titles:{DR:'불꽃 날개를 단 이상주의자',DS:'시린 별빛을 품은 시인',CR:'달빛 아래 피어난 이야기꾼',CS:'안개 속에 빛나는 유리정원'},
+    catches:{DR:'마음속 외침을 행동으로 꺼낸다',DS:'가장 여린 곳에서 가장 깊이 사랑한다',CR:'조용히 오래, 자기 세계를 일군다',CS:'그리는 꿈은 누구보다 섬세하게'}
+  },
+  INTP: {
+    code:'INTP', base:'끝없는 궁금증의 탐구자', color:'#35558F', color2:'#8EA8E0', shape:7,
+    keywords:['호기심','분석','자유'],
+    one:'왜?라는 질문을 끝없이 굴려 보는 머리 좋은 탐구자',
+    outer:'겉으로는 느긋하고 무심해 보여요. 관심 없는 일에는 최소한만 하고, 머릿속에는 늘 다른 생각이 떠다녀요.',
+    inner:'속으로는 왜 그럴까 하는 궁금증이 꼬리에 꼬리를 물어요. 세상의 원리를 자기 언어로 다시 써 보고 싶어 하고, 틀렸다면 기꺼이 다시 따져요.',
+    work:'문제를 정의하고 원리를 파고드는 분석형이에요. 반복이나 형식보다 새로운 아이디어와 개념을 다룰 때 힘이 나요.',
+    strengths:['복잡한 문제를 구조화하는 분석력','틀에 갇히지 않는 독창적 발상','감정에 휩쓸리지 않는 객관적 시선'],
+    traps:['아이디어만 쌓고 실행이 늦어지기 쉬워요','상대 마음을 읽는 데 둔해 오해를 살 수 있어요','지루한 일을 끝까지 마무리하기 힘들어요'],
+    love:'좋아하는 사람에게는 평소보다 많은 말과 질문으로 관심을 표현해요. 함께 머리를 맞대고 이야기하는 시간을 좋아해요.',
+    loveTips:['상대는 해결책보다 마음을 들어 주길 바란다는 걸 기억하세요','좋아한다는 걸 언어로 명확히 말해 주세요'],
+    signs:['머리만 굴리고 몸을 움직이지 않아요','혼자 사라지듯 연락이 뜸해져요'],
+    recover:['궁금한 것을 마음껏 파고들거나 좋아하는 취미에 몰입하면 회복돼요','산책하며 생각을 흘려보내고 규칙적으로 잠을 챙겨 보세요'],
+    good:['왜 그렇게 생각했는지 함께 이야기해 주세요','지적 호기심을 자극하는 주제를 던져 주세요','혼자 몰입할 시간을 이해해 주세요'],
+    bad:['감정을 이유로 논리를 무시하기','반복적으로 같은 잔소리 하기','지나치게 규칙과 형식을 강요하기'],
+    titles:{DR:'질문을 던지며 달려가는 발명가',DS:'현미경 속의 작은 우주 관찰자',CR:'느긋한 사색의 마법사',CS:'조용히 맴도는 지식의 별자리'},
+    catches:{DR:'왜? 하고 묻는 순간 이미 실험 중',DS:'남들이 지나친 디테일에서 진리를 본다',CR:'머릿속에서 세상을 천천히 재조립한다',CS:'호기심은 고요하고, 생각은 끝없다'}
+  },
+  ESTP: {
+    code:'ESTP', base:'현장을 접수하는 돌격대장', color:'#D95F3B', color2:'#F5A98E', shape:8,
+    keywords:['추진','현장','쿨함'],
+    one:'지금 이 순간의 기회를 놓치지 않고 달려드는 현장의 달인',
+    outer:'겉으로는 자신감 넘치고 활발해요. 어디서든 분위기를 금세 파악하고, 재미있는 일이 보이면 먼저 뛰어들어요.',
+    inner:'속으로는 계산이 빠르고 승부욕이 숨어 있어요. 이 판에서 이기려면 어떻게 해야 하지를 늘 그리고 있어요.',
+    work:'목표가 정해지면 빠르게 실행하며 결과로 말해요. 이론보다 눈앞의 승부와 실제 성과에서 힘이 나요.',
+    strengths:['상황을 읽는 순발력','일단 부딪혀 해내는 추진력','사람 마음을 사로잡는 유쾌함'],
+    traps:['충동에 따라 일을 벌였다가 흥이 식을 수 있어요','지루한 과정을 건너뛰어 디테일을 놓칠 수 있어요','말이 세게 나와 상대를 당황하게 할 수 있어요'],
+    love:'좋아하는 마음을 숨기지 않고 장난스럽게 표현해요. 함께 놀러 다니며 재미있는 순간을 만드는 걸 좋아해요.',
+    loveTips:['상대가 진지한 이야기를 꺼낼 때는 잠깐 장난을 멈추고 들어 주세요','즉흥적인 약속도 상대의 일정은 미리 확인해 주세요'],
+    signs:['더 자극적인 것에 손을 대고 싶어져요','지루해하며 답답하게 굴어요'],
+    recover:['몸을 쓰거나 친구들과 웃고 떠들면 스트레스가 금방 풀려요','좋아하는 운동이나 새로운 것을 시도해 보세요'],
+    good:['솔직하고 시원하게 말해 주세요','함께 몸을 쓰는 놀이나 활동을 제안해 주세요','결과를 빠르게 칭찬해 주세요'],
+    bad:['질질 끌며 길게 설명하기','과거를 캐묻고 따지기','갑자기 분위기를 무겁게 만들기'],
+    titles:{DR:'폭풍처럼 달려가는 승부사',DS:'날렵하게 눈치 빠른 협객',CR:'웃으며 달리는 흥의 모험가',CS:'순간을 포착하는 감각의 사냥꾼'},
+    catches:{DR:'일단 해 보고, 해내고 나서 웃는다',DS:'분위기와 사람 마음을 귀신같이 읽는다',CR:'져도 금방 툴툴 털고 다음 판에서 이긴다',CS:'지금 이 순간의 떨림을 놓치지 않는다'}
+  },
+  ESFP: {
+    code:'ESFP', base:'무대를 밝히는 흥의 요정', color:'#E08A3C', color2:'#F8C486', shape:9,
+    keywords:['흥','사교','현재'],
+    one:'어디서든 웃음과 활기를 밝혀 주는 무대의 요정',
+    outer:'겉으로는 밝고 활발하며 표현이 풍부해요. 사람들 사이에서 자연스럽게 분위기를 띄우고, 함께 있으면 즐거워지는 에너지를 뿜어요.',
+    inner:'속으로는 사람들에게 상처 주지 않으려 신경 쓰고, 즐거운 순간을 오래 붙들고 싶어 해요. 기분이 가라앉으면 혼자 조용히 시무룩해지기도 해요.',
+    work:'사람을 직접 만나고 함께 움직이는 일에서 힘이 나요. 지루한 반복보다 변화와 활기가 있는 일이 잘 맞아요.',
+    strengths:['분위기를 밝히는 사교력','현재의 기회를 잡는 순발력','사람을 편안하게 만드는 친화력'],
+    traps:['재미없는 일은 미루다 마감에 몰릴 수 있어요','기분의 오르내림이 커서 일관성이 흔들릴 수 있어요','부탁을 거절 못 해 과하게 벌일 수 있어요'],
+    love:'좋아하는 마음을 아낌없이 표현하고, 함께 즐거운 추억을 만들어 가는 편이에요. 기념일과 이벤트를 세심히 챙겨요.',
+    loveTips:['지출은 하고 싶은 만큼이 아니라 계획 안에서 하면 더 오래 사이가 좋아요','기분이 가라앉은 날은 괜찮은 척보다 솔직하게 말해 보세요'],
+    signs:['평소보다 과하게 쇼핑하거나 먹어요','사람들 앞에서도 웃음이 사라지고 예민해져요'],
+    recover:['좋아하는 사람들과 맛있는 것, 신나는 일로 기분을 끌어올려요','기분이 가라앉으면 며칠은 푹 쉬며 혼자 회복하는 시간도 필요해요'],
+    good:['리액션과 칭찬을 아끼지 말아 주세요','함께 즐길 수 있는 계획을 세워 주세요','솔직하고 시원하게 표현해 주세요'],
+    bad:['지루한 불평만 늘어놓기','분위기를 가라앉히는 무거운 이야기만 하기','무관심하게 반응하기'],
+    titles:{DR:'무대를 삼키는 폭발적 스타',DS:'꽃처럼 여린 박수 요정',CR:'언제나 피어 있는 햇살 요정',CS:'미소를 걷는 섬세한 예술가'},
+    catches:{DR:'오늘을 가장 밝게 만드는 사람',DS:'상처받아도 또 웃어 주는 마음',CR:'기쁨도 슬픔도 금방 햇살로',CS:'행복의 작은 조각을 다정히 모은다'}
+  },
+  ENFP: {
+    code:'ENFP', base:'영감의 불꽃나비', color:'#E06C9F', color2:'#F7B3D0', shape:10,
+    keywords:['영감','열정','자유'],
+    one:'번뜩이는 아이디어와 설렘으로 주변을 물들이는 불꽃나비',
+    outer:'겉으로는 밝고 활발하며 호기심이 넘쳐요. 새로운 사람과 이야기에 눈이 반짝이고, 좋아하는 것 앞에서는 표정부터 환해져요.',
+    inner:'속으로는 세상 모든 것에서 의미와 가능성을 찾는 영감이 자라요. 자유롭고 싶어 하면서도, 누군가에게 깊이 연결되고 싶은 마음을 품고 있어요.',
+    work:'새로운 아이디어를 벌이고 사람들을 끌어당기는 데 강해요. 반복되는 마무리보다 시작과 기획에서 빛나요.',
+    strengths:['사람을 끌어당기는 영감과 열정','새로운 가능성을 찾아내는 상상력','누구와도 금세 통하는 친화력'],
+    traps:['벌여 놓은 일의 마무리가 늦어질 수 있어요','기분에 따라 집중이 확 달라져요','싫은 소리를 잘 못 해 지치기 쉬워요'],
+    love:'좋아하면 온 우주가 반짝일 만큼 뜨겁게 표현하고, 상대를 성장시키려 아낌없이 응원해요.',
+    loveTips:['설렘만큼 일상의 디테일도 챙겨 주면 사랑이 오래가요','기분이 가라앉은 날은 상대가 오해하지 않도록 짧게라도 설명해 주세요'],
+    signs:['갑자기 모든 것이 지겨워지고 어디론가 떠나고 싶어져요','말이 많아지거나 반대로 확 조용해져요'],
+    recover:['새로운 것을 배우거나 좋아하는 사람과 수다를 떨면 기운이 돌아와요','혼자 조용히 음악을 듣거나 산책하며 생각을 정리하는 시간도 필요해요'],
+    good:['아이디어를 진심으로 들어 주고 함께 설레어 주세요','자유와 여백을 주면서 함께 있는 시간을 만들어 주세요','진심 어린 칭찬을 건네 주세요'],
+    bad:['딴생각 하지 말라며 옥죄기','고마움 없이 당연하게 받아들이기','기분에 따라 들었다 놨다 하기'],
+    titles:{DR:'폭발하는 영감의 폭죽',DS:'불꽃같이 여린 몽상가',CR:'오래 타오르는 아이디어 텃밭',CS:'달빛에 물든 섬세한 영감의 시인'},
+    catches:{DR:'번뜩이는 생각을 곧장 현실로',DS:'가장 뜨겁게 꿈꾸고, 가장 여리게 흔들린다',CR:'잔잔한 불씨가 오래 세상을 데운다',CS:'세상 모든 것에서 이야기를 읽는다'}
+  },
+  ENTP: {
+    code:'ENTP', base:'뒤집어 보는 발명가', color:'#C94F6D', color2:'#F09AB0', shape:11,
+    keywords:['발상','토론','도전'],
+    one:'모든 것을 뒤집어 보며 새로운 판을 그리는 발명가',
+    outer:'겉으로는 말재주가 좋고 재치 있어요. 어떤 주제든 재미있는 각도를 찾아내고, 새로운 사람과 아이디어에 금세 끌려요.',
+    inner:'속으로는 이게 정말 최선인가 하고 끊임없이 뒤집어 봐요. 토론은 이기려는 게 아니라 더 나은 답을 찾고 싶어서예요.',
+    work:'기존의 방식을 의심하고 더 나은 대안을 찾는 데 강해요. 아이디어를 빠르게 던지고 검증하며 판을 키워요.',
+    strengths:['낡은 틀을 깨는 독창적 발상','사람을 설득하는 재치 있는 말솜씨','빠르게 배우고 적응하는 민첩함'],
+    traps:['말로만 끝나고 실행이 따라오지 않을 수 있어요','상대의 감정을 놓치고 토론을 밀어붙일 수 있어요','흥이 식으면 뒤도 안 돌아보고 다음으로 넘어가요'],
+    love:'좋아하는 사람과는 끝없이 이야기가 통하는 걸 좋아해요. 재미있는 제안과 유쾌한 대화로 마음을 사로잡아요.',
+    loveTips:['상대가 힘든 얘기를 할 때는 반박보다 공감을 먼저 건네요','설렘과 관심을 꾸준히 보여 주는 작은 약속이 신뢰를 만듭니다'],
+    signs:['말이 더 날카로워지고 토론을 걸어요','일을 벌리며 현실 도피를 해요'],
+    recover:['새로운 것을 배우거나 사람들과 아이디어를 나누면 회복돼요','머리를 비우는 운동이나 짧은 여행도 좋아요'],
+    good:['어떤 주제든 재미있게 이야기해 주세요','자유롭게 아이디어를 주고받는 걸 좋아해요','농담도 받아치고 웃어 주세요'],
+    bad:['감정적으로만 따지고 대화를 막기','같은 이야기를 반복해서 지적하기','새로운 것을 무조건 부정하기'],
+    titles:{DR:'번개처럼 아이디어를 쏘는 혁명가',DS:'날카롭게 파고드는 토론 예술가',CR:'여유롭게 뒤집는 발상의 달인',CS:'교묘하게 엮는 입담의 연금술사'},
+    catches:{DR:'생각나면 이미 벌리고 있다',DS:'질문으로 낡은 생각의 틀을 깬다',CR:'하고 싶은 말은 끝까지 재미있게',CS:'머리로 그물을 짜고 말로 판을 만든다'}
+  },
+  ESTJ: {
+    code:'ESTJ', base:'척척 굴러가는 반장', color:'#B8862E', color2:'#EBC67E', shape:12,
+    keywords:['추진','규칙','실행'],
+    one:'일단 정하면 척척 굴러가게 만드는 타고난 반장',
+    outer:'겉으로는 목소리도 분명하고 추진력 있어요. 해야 할 일을 정리하고 사람들에게 역할을 나눠 주는 데 거침이 없어요.',
+    inner:'속으로는 이 판이 제대로 돌아가야 하는데 하는 책임감이 꽉 차 있어요. 질서가 잡히면 모두가 편해진다고 믿고, 뒤에서 묵묵히 챙겨요.',
+    work:'목표와 역할, 일정을 명확히 나누고 끝까지 밀고 가요. 결과와 효율을 중시해요.',
+    strengths:['일을 현실적으로 굴러가게 만드는 추진력','규칙과 기준을 바로 세우는 결단력','책임을 회피하지 않는 든든함'],
+    traps:['내 기준을 사람들에게 그대로 요구할 수 있어요','속도가 느린 사람에게 답답해하며 재촉해요','감정을 사치처럼 여겨 서운함을 놓칠 수 있어요'],
+    love:'좋아하는 사람의 일과 안전을 챙겨 주는 방식으로 사랑을 표현해요. 약속과 책임을 중시해요.',
+    loveTips:['상대가 힘들어할 때는 해결책보다 많이 힘들었겠다를 먼저 말해 보세요','집안일과 계획을 나누는 데도 상대의 의견을 먼저 물어보세요'],
+    signs:['평소보다 더 예민해서 사람을 다그쳐요','혼자 일을 다 떠안고 불만이 쌓여요'],
+    recover:['운동이나 정리된 성과를 보며 에너지를 채우면 회복돼요','주말 하루는 일을 잊고 일정을 비워 쉬어 보세요'],
+    good:['결정은 빠르게, 실행은 분명하게 해 주세요','약속과 기한을 지켜 주세요','솔직하게 말하고 결과를 칭찬해 주세요'],
+    bad:['약속을 어기고 변명하기','대충대충 넘어가기','감정적으로만 따지며 실행을 미루기'],
+    titles:{DR:'불꽃처럼 끌고 가는 지휘관',DS:'눈썰미 밝은 엄격한 관리자',CR:'든든하게 굴러가는 시스템 설계자',CS:'세세하게 챙기는 반장의 손길'},
+    catches:{DR:'일단 맡으면 판을 끝까지 끌고 간다',DS:'기준은 엄하지만 사람 마음도 세심히 본다',CR:'한 번 세운 규칙, 흔들림 없이 지킨다',CS:'작은 문제도 그냥 지나치지 않는다'}
+  },
+  ESFJ: {
+    code:'ESFJ', base:'모두를 챙기는 살뜰한 호스트', color:'#D4667E', color2:'#F3AFBD', shape:13,
+    keywords:['배려','사교','살뜰함'],
+    one:'모두가 빠지지 않게 살뜰히 챙기는 따뜻한 호스트',
+    outer:'겉으로는 다정하고 사교적이에요. 누가 어색해하지 않는지 금세 알아채고, 분위기를 따뜻하게 데워 주죠.',
+    inner:'속으로는 내가 잘 챙기고 있나 하는 책임감이 커요. 사람들의 반응에 예민해 있어서, 무관심해 보이면 서운해하기도 해요.',
+    work:'사람들과 협력하고 조율하며 함께 성과를 내는 일에 강해요. 역할을 정하고 서로를 챙기는 데 능해요.',
+    strengths:['사람의 기분을 살피는 배려심','분위기를 부드럽게 이끄는 사교력','반복된 일도 꾸준히 챙기는 성실함'],
+    traps:['남의 평가에 지나치게 신경 쓰다 지칠 수 있어요','거절 못 해 일을 떠안기 쉬워요','내가 챙긴 만큼 돌려받지 못하면 서운해져요'],
+    love:'좋아하는 사람의 일상과 기념일을 세심하게 챙기고, 주변에 자랑하고 싶을 만큼 애정을 표현해요.',
+    loveTips:['서운함은 쌓기 전에 나 이랬으면 좋겠어 하고 말해 보세요','가끔은 내 마음을 챙기는 데도 시간을 써 주세요'],
+    signs:['사람들의 반응에 예민해져서 혼자 속상해해요','평소보다 수다스럽게 불만을 늘어놓아요'],
+    recover:['좋아하는 사람들과 맛있는 걸 나누며 기운을 채워요','혼자 조용히 좋아하는 음악이나 취미에 빠져 보세요'],
+    good:['챙겨 준 것에 대해 고맙다고 꼭 말해 주세요','함께 어울리는 자리를 만들어 주세요','표정과 말투를 부드럽게, 다정하게 해 주세요'],
+    bad:['무관심하게 굴거나 무성의하게 답하기','약속을 함부로 어기기','사람들 앞에서 무안 주기'],
+    titles:{DR:'앞장서서 챙기는 분위기 리더',DS:'눈물도 함께 흘리는 돌봄의 달인',CR:'언제나 그 자리인 포근한 광장',CS:'향기처럼 배어드는 다정한 살림'},
+    catches:{DR:'누구 하나 빠지지 않게, 내가 먼저 움직인다',DS:'사람들의 작은 표정까지 마음에 담는다',CR:'오래 곁에 있으면 마음이 편안해진다',CS:'조용히, 고르게, 모두에게 온기를 나눈다'}
+  },
+  ENFJ: {
+    code:'ENFJ', base:'사람을 피우는 온기의 리더', color:'#9C4F96', color2:'#D79BD1', shape:14,
+    keywords:['온기','영감','이끎'],
+    one:'사람의 가능성을 믿고 함께 빛나게 이끄는 온기의 리더',
+    outer:'겉으로는 다정하면서도 카리스마가 있어요. 사람의 장점을 바로 알아보고, 함께 해낼 수 있다고 북돋아 주죠.',
+    inner:'속으로는 이 사람이 정말 잘됐으면 좋겠다 하는 마음이 깊어요. 사람들의 기대에 부응하려 애쓰다 지치기도 해요.',
+    work:'사람을 움직이고 이끄는 일에서 빛나요. 비전을 제시하고 함께 성장하도록 돕는 데 능해요.',
+    strengths:['사람의 가능성을 알아보는 눈','함께하게 만드는 온기 있는 리더십','상황을 조율하고 이끄는 판단력'],
+    traps:['모두를 만족시키려다 자신을 잃을 수 있어요','사람들의 기대에 지쳐 번아웃이 올 수 있어요','싫은 말을 못 해 마음에 쌓아 두기 쉬워요'],
+    love:'좋아하는 사람의 성장과 행복을 진심으로 바라고, 아낌없이 응원하고 표현해요.',
+    loveTips:['상대보다 내 마음을 먼저 돌보는 시간을 가지세요','상대가 원하지 않는 도움은 잠깐 멈추고 물어보세요'],
+    signs:['사람들을 챙기다 소진되어 갑자기 연락을 줄여요','평소보다 더 완벽하게 다 해내려 애써요'],
+    recover:['좋아하는 사람과 깊은 이야기를 나누면 회복돼요','혼자 조용히 쉬며 나를 위한 시간을 꼭 가져 보세요'],
+    good:['진심을 알아봐 주고 감사하다고 말해 주세요','함께 성장하는 목표를 나눠 주세요','솔직한 마음을 열어 보여 주세요'],
+    bad:['기대에만 걸맞으려고 무관심하게 굴기','진심 없는 아부 하기','중요한 약속을 가볍게 여기기'],
+    titles:{DR:'불꽃을 밝히는 열정의 선도자',DS:'마음을 읽는 다정한 물결',CR:'잔잔한 온기를 나누는 정원사',CS:'달빛처럼 섬세한 영혼의 등불'},
+    catches:{DR:'함께라면 더 멀리 간다고 믿는다',DS:'사람의 가능성을 가장 크게 믿어 준다',CR:'기다릴 줄 알기에 사람들이 따른다',CS:'한 사람의 마음까지 깊이 헤아린다'}
+  },
+  ENTJ: {
+    code:'ENTJ', base:'판을 짜는 카리스마 지휘자', color:'#A8323E', color2:'#E48992', shape:15,
+    keywords:['카리스마','전략','돌파'],
+    one:'판을 짜고 사람을 이끌어 목표를 현실로 만드는 지휘자',
+    outer:'겉으로는 자신감 있고 목소리에 힘이 있어요. 목표를 정하면 사람을 모아 판을 짜고 앞장서요.',
+    inner:'속으로는 이 판은 내가 끝내겠다 하는 자존심과 책임감이 있어요. 약해 보이기보다 늘 해결책을 준비해 두는 편이에요.',
+    work:'목표를 정하고, 전략을 세우고, 사람을 움직여 결과를 만들어요. 비효율을 참지 못해요.',
+    strengths:['큰 그림을 보고 판을 짜는 전략','사람을 결집시키는 카리스마','밀고 나가는 결단력과 실행력'],
+    traps:['성과에 집중하다 사람 마음을 놓칠 수 있어요','내가 옳다고 밀어붙여 반감을 살 수 있어요','지는 걸 못 참아 스스로를 몰아붙여요'],
+    love:'좋아하는 사람에게는 든든하게 해 주고 싶어 하고, 함께 더 나은 미래를 계획해요.',
+    loveTips:['상대의 속도에 맞춰 주고, 지적하기 전에 한 박자 쉬어요','고마워와 미안해를 아끼지 않으면 카리스마가 더 빛납니다'],
+    signs:['더 통제하고 다그쳐요','혼자 다 해내려고 고립돼요'],
+    recover:['운동이나 목표를 향한 몰입으로 에너지를 회복해요','의도적으로 일정을 비우고 좋아하는 사람과 느긋한 시간을 보내세요'],
+    good:['핵심을 분명하게 말하고 결과로 보여 주세요','자율성을 주고 신뢰를 보여 주세요','솔직한 피드백을 아끼지 말아 주세요'],
+    bad:['우물쭈물 결정 못 하기','감정에만 기대 결정을 흔들기','약속을 가볍게 여기기'],
+    titles:{DR:'폭풍처럼 판을 뒤집는 정복자',DS:'칼날처럼 예리한 승부의 설계자',CR:'멀리 보며 이끄는 전략의 왕',CS:'정밀하게 벼려 낸 카리스마의 검'},
+    catches:{DR:'목표가 있으면 판부터 새로 짠다',DS:'강하게 밀면서도 사람 마음을 놓치지 않는다',CR:'느긋해 보여도 판은 이미 끝내 놓았다',CS:'조용한 한마디가 판을 뒤집는다'}
+  }
+};
+
+/* 궁합 규칙 */
+var COMPAT_ROLES = {
+  best:  { label:'최고의 단짝', desc:'서로의 빈칸을 채워 주는 환상의 조합' },
+  learn: { label:'서로 배우는 사이', desc:'다른 시선이 자극이 되는 조합' },
+  tune:  { label:'조율이 필요한 사이', desc:'닮은 듯 다른 리듬, 대화법이 관건' }
+};
+
+
+/* ============================================================
+   결64 · 순수 로직 (DOM 미사용: 채점 · 궁합 · 코드 해석 · 아바타 SVG)
+   ============================================================ */
+var LIKERT = [
+  { label:'매우 그렇다', v:2 },
+  { label:'그렇다', v:1 },
+  { label:'보통이다', v:0 },
+  { label:'아니다', v:-1 },
+  { label:'전혀 아니다', v:-2 }
+];
+var END_WEIGHT = 1.15;
+var COMBO_KEYS = ['DR','DS','CR','CS'];
+
+function axisById(id){
+  for(var i=0;i<AXES.length;i++) if(AXES[i].id === id) return AXES[i];
+  return null;
+}
+
+/* 문항 구성: 6축 라운드로빈 배치 (32문항은 대표 문항만) */
+function buildQuestions(mode){
+  var perAxis = {};
+  AXES.forEach(function(ax){
+    var arr = BANK[ax.id], list = [];
+    for(var i=0;i<arr.length;i++){
+      if(mode === 64 || arr[i].s) list.push({ id: ax.id + ':' + i, ax: ax.id, p: arr[i].p, t: arr[i].t });
+    }
+    perAxis[ax.id] = list;
+  });
+  var out = [], k = 0, more = true;
+  while(more){
+    more = false;
+    for(var a=0;a<AXES.length;a++){
+      var lst = perAxis[AXES[a].id];
+      if(k < lst.length){ out.push(lst[k]); more = true; }
+    }
+    k++;
+  }
+  return out;
+}
+
+/* 채점: 정·역방향 균형 + 양끝 응답(±2) 1.15배 가중, 축별 0~100% */
+function scoreAnswers(mode, answers, questions){
+  var qs = questions || buildQuestions(mode);
+  var res = { mode: mode, axes: [], pcts: [], letters: [], boundary: [], top: [] };
+  AXES.forEach(function(ax){
+    var sum = 0, max = 0;
+    for(var i=0;i<qs.length;i++){
+      if(qs[i].ax !== ax.id) continue;
+      var a = answers[i];
+      var v = (a === undefined || a === null) ? 0 : LIKERT[a].v;
+      var w = (Math.abs(v) === 2) ? END_WEIGHT : 1;
+      sum += qs[i].p * v * w;
+      max += 2 * END_WEIGHT;
+    }
+    var pctLeft = Math.round(((sum + max) / (2 * max)) * 100);
+    if(pctLeft < 0) pctLeft = 0;
+    if(pctLeft > 100) pctLeft = 100;
+    var letter = pctLeft >= 50 ? ax.L.c : ax.R.c;
+    var isBorder = pctLeft >= 45 && pctLeft <= 55;
+    res.axes.push({ id: ax.id, name: ax.name, left: ax.L.c, right: ax.R.c,
+      pctLeft: pctLeft, pctRight: 100 - pctLeft, letter: letter, border: isBorder });
+    res.pcts.push(pctLeft);
+    res.letters.push(letter);
+    res.boundary.push(isBorder);
+  });
+  var strong = [];
+  for(var i=0;i<qs.length;i++){
+    var a = answers[i];
+    if(a === undefined || a === null) continue;
+    var v = LIKERT[a].v;
+    if(v === 0) continue;
+    var w = (Math.abs(v) === 2) ? END_WEIGHT : 1;
+    var ax = axisById(qs[i].ax);
+    var pole = (qs[i].p * v > 0) ? ax.L : ax.R;
+    strong.push({ idx: i, q: qs[i].t, ans: LIKERT[a].label, lv: a, v: v,
+      mag: Math.abs(v) * w, pole: pole.c, poleName: pole.n });
+  }
+  strong.sort(function(x,y){ return (y.mag - x.mag) || (x.idx - y.idx); });
+  res.top = strong.slice(0, 5).map(function(x){
+    return { q: x.q, ans: x.ans, lv: x.lv, pole: x.pole, poleName: x.poleName };
+  });
+  res.code = res.letters[0] + res.letters[1] + res.letters[2] + res.letters[3] + '-' + res.letters[4] + '-' + res.letters[5];
+  return res;
+}
+
+/* 'ENFP-D-S' 형태 코드 파싱 (하이픈 없이도 허용) */
+function parseCode(str){
+  if(!str) return null;
+  var s = String(str).trim().toUpperCase().replace(/\s+/g,'');
+  var m = s.match(/^([EI][SN][TF][JP])-?([DC])-?([RS])$/);
+  if(!m) return null;
+  return { base:m[1], d:m[2], r:m[3], combo:m[2] + m[3], code:m[1] + '-' + m[2] + '-' + m[3] };
+}
+
+/* 64유형 정보 합성 */
+function getType(codeOrParsed){
+  var p = typeof codeOrParsed === 'string' ? parseCode(codeOrParsed) : codeOrParsed;
+  if(!p) return null;
+  var b = BASE[p.base], c = COMBOS[p.combo];
+  if(!b || !c) return null;
+  return {
+    code:p.code, baseCode:p.base, comboKey:p.combo, combo:c, b:b,
+    color:b.color, color2:b.color2, shape:b.shape,
+    title:b.titles[p.combo], catch:b.catches[p.combo], keywords:b.keywords,
+    one:b.one, baseName:b.base, comboLabel:c.label, comboShort:c.short
+  };
+}
+
+/* 궁합 규칙: 네 갈래 짝 코드 (모두 서로 다른 코드, 대칭 관계) */
+var FLIP_EI = { E:'I', I:'E' }, FLIP_SN = { S:'N', N:'S' }, FLIP_TF = { T:'F', F:'T' },
+    FLIP_JP = { J:'P', P:'J' }, FLIP_DC = { D:'C', C:'D' }, FLIP_RS = { R:'S', S:'R' };
+
+function splitLetters(code){
+  var p = parseCode(code);
+  if(!p) return null;
+  return [p.base[0], p.base[1], p.base[2], p.base[3], p.d, p.r];
+}
+function joinLetters(l){ return l[0] + l[1] + l[2] + l[3] + '-' + l[4] + '-' + l[5]; }
+function compatFor(code){
+  var l = splitLetters(code);
+  if(!l) return null;
+  return {
+    best1: joinLetters([FLIP_EI[l[0]], l[1], l[2], l[3], FLIP_DC[l[4]], l[5]]),
+    best2: joinLetters([l[0], l[1], FLIP_TF[l[2]], l[3], l[4], FLIP_RS[l[5]]]),
+    learn: joinLetters([l[0], FLIP_SN[l[1]], l[2], FLIP_JP[l[3]], l[4], l[5]]),
+    tune:  joinLetters([l[0], l[1], l[2], FLIP_JP[l[3]], l[4], l[5]])
+  };
+}
+function relationOf(a, b){
+  a = parseCode(a).code; b = parseCode(b).code;
+  if(a === b) return 'same';
+  var c = compatFor(a);
+  if(b === c.best1 || b === c.best2) return 'best';
+  if(b === c.learn) return 'learn';
+  if(b === c.tune) return 'tune';
+  return 'other';
+}
+function compareInfo(myCode, otherCode){
+  var p1 = parseCode(myCode), p2 = parseCode(otherCode);
+  if(!p1 || !p2) return null;
+  var rel = relationOf(p1.code, p2.code);
+  var l1 = splitLetters(p1.code), l2 = splitLetters(p2.code);
+  var lines = [], same = 0;
+  AXES.forEach(function(ax, i){
+    var isS = l1[i] === l2[i];
+    if(isS) same++;
+    var txt;
+    if(isS){
+      txt = (l1[i] === ax.L.c) ? CMP_TEXT[ax.id].sameL : CMP_TEXT[ax.id].sameR;
+    } else {
+      txt = CMP_TEXT[ax.id].diff;
+    }
+    lines.push({ ax:ax.id, name:ax.short, mine:l1[i], theirs:l2[i], same:isS, text:txt });
+  });
+  var labels = {
+    same:  { label:'같은 결의 동지', desc:'같은 결을 가진 둘 — 서로를 너무 잘 알아서 편하고, 가끔은 같은 약점이 함께 보여요.' },
+    best:  { label:COMPAT_ROLES.best.label, desc:COMPAT_ROLES.best.desc },
+    learn: { label:COMPAT_ROLES.learn.label, desc:COMPAT_ROLES.learn.desc },
+    tune:  { label:COMPAT_ROLES.tune.label, desc:COMPAT_ROLES.tune.desc }
+  }[rel];
+  if(!labels){
+    if(same >= 5) labels = { label:'닮은 결의 단짝', desc:'거의 같은 결 — 말하지 않아도 통하는 게 많은 사이예요.' };
+    else if(same === 4) labels = { label:'닮은 듯 다른 사이', desc:'네 축이 겹쳐 편안하면서도, 서로 다른 두 축이 새로운 자극이 되는 사이예요.' };
+    else if(same === 3) labels = { label:'색다른 매력의 조합', desc:'절반은 통하고 절반은 달라, 서로에게 새로운 시각을 주는 사이예요.' };
+    else labels = { label:'정반대의 거울', desc:'많이 다르지만 그래서 서로에게 없는 것을 배우게 되는 사이예요.' };
+  }
+  return {
+    relation: rel, label: labels.label, desc: labels.desc,
+    same: same, total: AXES.length, pct: Math.round(same / AXES.length * 100),
+    lines: lines, other: getType(p2)
+  };
+}
+
+function shareUrl(code){
+  return APP.shareBase + '?compare=' + encodeURIComponent(code);
+}
+
+/* ---------------- 아바타 SVG: 16기질 모티프 × 4결 링 ---------------- */
+var _avatarUid = 0;
+function _poly(cx, cy, r, n, rot){
+  var pts = [];
+  for(var i=0;i<n;i++){
+    var a = (Math.PI * 2 * i / n) + (rot || 0) - Math.PI / 2;
+    pts.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1));
+  }
+  return pts.join(' ');
+}
+function _motif(shape, c2, uid){
+  var w = '#FFFFFF';
+  switch(shape % 16){
+    case 0: return '<polygon points="' + _poly(60,60,27,6,0) + '" fill="none" stroke="' + c2 + '" stroke-width="3"/><polygon points="' + _poly(60,60,15,6,0) + '" fill="' + w + '" fill-opacity=".92"/><circle cx="60" cy="60" r="5" fill="#101732"/>';
+    case 1: return '<circle cx="49" cy="60" r="21" fill="none" stroke="' + c2 + '" stroke-width="3"/><circle cx="71" cy="60" r="21" fill="none" stroke="' + w + '" stroke-width="3" stroke-opacity=".9"/><circle cx="60" cy="60" r="5" fill="' + w + '"/>';
+    case 2: return '<polygon points="' + _poly(60,56,27,3,0) + '" fill="' + c2 + '"/><circle cx="60" cy="80" r="6" fill="' + w + '"/><circle cx="40" cy="38" r="3" fill="' + w + '" fill-opacity=".7"/>';
+    case 3: return '<polygon points="' + _poly(60,60,28,4,0) + '" fill="none" stroke="' + c2 + '" stroke-width="3"/><polygon points="' + _poly(60,60,15,4,0) + '" fill="' + w + '" fill-opacity=".92"/><circle cx="60" cy="60" r="4" fill="#101732"/>';
+    case 4: return '<rect x="38" y="41" width="44" height="6" rx="3" fill="' + c2 + '"/><rect x="30" y="57" width="60" height="6" rx="3" fill="' + w + '"/><rect x="42" y="73" width="36" height="6" rx="3" fill="' + c2 + '"/>';
+    case 5: return '<circle cx="60" cy="42" r="11" fill="' + c2 + '"/><circle cx="78" cy="60" r="11" fill="' + w + '" fill-opacity=".85"/><circle cx="60" cy="78" r="11" fill="' + c2 + '"/><circle cx="42" cy="60" r="11" fill="' + w + '" fill-opacity=".85"/><circle cx="60" cy="60" r="5" fill="#101732"/>';
+    case 6: return '<mask id="' + uid + 'm"><rect x="0" y="0" width="120" height="120" fill="#fff"/><circle cx="71" cy="53" r="21" fill="#000"/></mask><circle cx="60" cy="60" r="26" fill="' + c2 + '" mask="url(#' + uid + 'm)"/><circle cx="78" cy="76" r="3" fill="' + w + '"/>';
+    case 7: return '<circle cx="60" cy="60" r="27" fill="none" stroke="' + c2 + '" stroke-width="3"/><circle cx="60" cy="60" r="17" fill="none" stroke="' + w + '" stroke-width="2.4" stroke-opacity=".9"/><circle cx="60" cy="60" r="7" fill="' + w + '"/>';
+    case 8: return '<path d="M60 32 L66 54 L88 60 L66 66 L60 88 L54 66 L32 60 L54 54 Z" fill="' + c2 + '"/><circle cx="60" cy="60" r="8" fill="' + w + '"/>';
+    case 9: return '<circle cx="60" cy="38" r="5.5" fill="' + c2 + '"/><circle cx="79" cy="49" r="5.5" fill="' + c2 + '"/><circle cx="79" cy="71" r="5.5" fill="' + c2 + '"/><circle cx="60" cy="82" r="5.5" fill="' + c2 + '"/><circle cx="41" cy="71" r="5.5" fill="' + c2 + '"/><circle cx="41" cy="49" r="5.5" fill="' + c2 + '"/><circle cx="60" cy="60" r="8" fill="' + w + '"/>';
+    case 10: return '<path d="M32 56 q14 -17 28 0 t28 0" fill="none" stroke="' + w + '" stroke-width="4" stroke-linecap="round"/><path d="M32 72 q14 -17 28 0 t28 0" fill="none" stroke="' + c2 + '" stroke-width="4" stroke-linecap="round"/>';
+    case 11: return '<polygon points="43,38 77,38 60,58" fill="' + c2 + '"/><polygon points="43,82 77,82 60,62" fill="' + w + '" fill-opacity=".9"/><circle cx="60" cy="60" r="3.4" fill="#101732"/>';
+    case 12: return '<polygon points="60,32 85,44 79,76 60,89 41,76 35,44" fill="none" stroke="' + c2 + '" stroke-width="3"/><circle cx="60" cy="60" r="8" fill="' + w + '"/><path d="M52 60 L58 66 L69 53" fill="none" stroke="#101732" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    case 13: return '<path d="M60 80 C45 68 38 59 45 49 C51 42 59 47 60 54 C61 47 69 42 75 49 C82 59 75 68 60 80 Z" fill="' + c2 + '"/><circle cx="52" cy="54" r="3" fill="' + w + '" fill-opacity=".8"/>';
+    case 14: return '<ellipse cx="60" cy="60" rx="29" ry="12" fill="none" stroke="' + c2 + '" stroke-width="3" transform="rotate(-25 60 60)"/><circle cx="60" cy="60" r="9" fill="' + w + '"/><circle cx="82" cy="45" r="4" fill="' + c2 + '"/>';
+    default: return '<path d="M60 31 L67 53 L89 60 L67 67 L60 89 L53 67 L31 60 L53 53 Z" fill="' + c2 + '"/><circle cx="60" cy="60" r="5.5" fill="' + w + '"/>';
+  }
+}
+function _comboRing(comboKey, accent, uid){
+  if(comboKey === 'DR'){
+    return '<circle cx="60" cy="60" r="50" fill="none" stroke="' + accent + '" stroke-width="2.2" opacity=".92"/>' +
+      '<circle cx="60" cy="60" r="55" fill="none" stroke="' + accent + '" stroke-width="1.1" opacity=".5" stroke-dasharray="2 6"/>' +
+      '<polygon points="60,4 64,10 60,16 56,10" fill="' + accent + '"/><polygon points="60,104 64,110 60,116 56,110" fill="' + accent + '"/>' +
+      '<polygon points="4,60 10,56 16,60 10,64" fill="' + accent + '"/><polygon points="104,60 110,56 116,60 110,64" fill="' + accent + '"/>';
+  }
+  if(comboKey === 'DS'){
+    return '<circle cx="60" cy="60" r="50" fill="none" stroke="' + accent + '" stroke-width="2.4" opacity=".88" stroke-dasharray="1 7" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="8" r="3.4" fill="' + accent + '"/><circle cx="60" cy="112" r="3.4" fill="' + accent + '"/>' +
+      '<circle cx="8" cy="60" r="2.6" fill="' + accent + '"/><circle cx="112" cy="60" r="2.6" fill="' + accent + '"/>';
+  }
+  if(comboKey === 'CR'){
+    return '<circle cx="60" cy="60" r="52" fill="none" stroke="' + accent + '" stroke-width="3" opacity=".85" stroke-dasharray="100 63.4" transform="rotate(-90 60 60)"/>' +
+      '<circle cx="60" cy="60" r="56" fill="none" stroke="' + accent + '" stroke-width="1.2" opacity=".45"/>';
+  }
+  return '<circle cx="60" cy="60" r="50" fill="none" stroke="' + accent + '" stroke-width="1.6" opacity=".8"/>' +
+    '<circle cx="60" cy="60" r="55.5" fill="none" stroke="' + accent + '" stroke-width="1.1" opacity=".4"/>' +
+    '<path d="M60 2 L62.4 7.6 L68 10 L62.4 12.4 L60 18 L57.6 12.4 L52 10 L57.6 7.6 Z" fill="' + accent + '"/>' +
+    '<path d="M60 102 L62.4 107.6 L68 110 L62.4 112.4 L60 118 L57.6 112.4 L52 110 L57.6 107.6 Z" fill="' + accent + '"/>';
+}
+var COMBO_ACCENT = { DR:'#FFB26B', DS:'#F7A8C4', CR:'#5FE3D0', CS:'#C3A8FF' };
+function avatarSVG(t, size){
+  var s = size || 128;
+  var uid = 'av' + (++_avatarUid);
+  var accent = COMBO_ACCENT[t.comboKey] || '#5FE3D0';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="' + s + '" height="' + s + '" role="img" aria-label="' + t.code + ' ' + t.title + ' 배지">' +
+    '<defs>' +
+      '<radialGradient id="' + uid + 'g" cx="50%" cy="42%" r="60%"><stop offset="0%" stop-color="' + t.color + '" stop-opacity=".95"/><stop offset="62%" stop-color="' + t.color + '" stop-opacity=".32"/><stop offset="100%" stop-color="' + t.color + '" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    '<rect x="3" y="3" width="114" height="114" rx="34" fill="#0E1530"/>' +
+    '<rect x="3" y="3" width="114" height="114" rx="34" fill="url(#' + uid + 'g)"/>' +
+    '<rect x="3" y="3" width="114" height="114" rx="34" fill="none" stroke="' + t.color2 + '" stroke-opacity=".35" stroke-width="1.4"/>' +
+    _comboRing(t.comboKey, accent, uid) +
+    _motif(t.shape, t.color2, uid) +
+    '</svg>';
+}
+
+function brandMarkSVG(size){
+  var s = size || 44, uid = 'bm' + s + Math.floor(Math.random() * 1000);
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + s + '" height="' + s + '" viewBox="0 0 64 64" aria-hidden="true">' +
+    '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs>' +
+    '<rect x="3" y="3" width="58" height="58" rx="19" fill="url(#' + uid + ')"/>' +
+    '<polygon points="32,11 50,21.5 50,42.5 32,53 14,42.5 14,21.5" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.2"/>' +
+    '<polygon points="32,21 41,26 41,38 32,43 23,38 23,26" fill="#fff" fill-opacity=".92"/>' +
+    '<circle cx="32" cy="32" r="4.6" fill="#14213D"/>' +
+    '</svg>';
+}
+
+
+/* ============================================================
+   결64 · 앱 UI (DOM · 화면 전환 · 카드 저장)
+   ============================================================ */
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var LS_KEY = 'gyeol64.lastResult';
+  var state = {
+    view:'landing', mode:32, qs:[], answers:[], idx:0,
+    result:null, compareCode:null, busy:false, cardUrl:null
+  };
+  var toastTimer = null;
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+      return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch];
+    });
+  }
+  function ulHTML(arr, cls){
+    return '<ul class="ul' + (cls ? ' ' + cls : '') + '">' + arr.map(function(x){
+      return '<li>' + esc(x) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 1900);
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  function show(view){
+    state.view = view;
+    ['landing','quiz','loading','result'].forEach(function(v){
+      $('view-' + v).hidden = (view !== v);
+    });
+    window.scrollTo(0, 0);
+  }
+  function goHome(){
+    refreshRecent();
+    show('landing');
+  }
+
+  /* ---------- 랜딩 ---------- */
+  function renderAxisGrid(){
+    var html = '';
+    AXES.forEach(function(ax){
+      html += '<div class="axis-chip">' +
+        '<div class="pair"><span class="l">' + ax.L.c + '</span><span class="sl">·</span><span class="r">' + ax.R.c + '</span></div>' +
+        '<div class="nm">' + esc(ax.name) + ' <span style="color:var(--muted);font-weight:600;font-size:12px">' + ax.L.n + ' ↔ ' + ax.R.n + '</span></div>' +
+        '<div class="ds">' + esc(ax.q) + '</div>' +
+      '</div>';
+    });
+    $('axisGrid').innerHTML = html;
+  }
+
+  function parseCompareFromURL(){
+    var m = (location.search || '').match(/[?&]compare=([^&#]+)/);
+    if(!m) return null;
+    try { return parseCode(decodeURIComponent(m[1])); } catch(e){ return null; }
+  }
+
+  function renderCompareBanner(){
+    var el = $('compareBanner');
+    if(!state.compareCode){ el.hidden = true; return; }
+    var t = getType(state.compareCode);
+    el.hidden = false;
+    el.innerHTML = '<b>친구의 결이 도착했어요 — ' + esc(t.code) + ' ‘' + esc(t.title) + '’</b>' +
+      '<small>' + esc(t.catch) + ' · 검사를 마치면 친구와의 궁합 비교를 보여 드려요.</small>';
+  }
+
+  /* ---------- 최근 결과 (localStorage · 개별 키 1개만, 로드 시 쓰기 없음) ---------- */
+  function refreshRecent(){
+    var rec = loadLast();
+    var btn = $('recentBtn');
+    if(!rec){ btn.hidden = true; btn.innerHTML = ''; return; }
+    var t = getType(rec.code);
+    var d = new Date(rec.date || Date.now());
+    var ds = (d.getMonth() + 1) + '/' + d.getDate();
+    btn.hidden = false;
+    btn.innerHTML = '<span style="display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center">' +
+      '최근 결과 다시 보기 <span class="rc">' + esc(rec.code) + '</span>' +
+      '<span style="color:var(--muted);font-weight:600;font-size:12.5px">' + esc(t.title) + ' · ' + ds + '</span></span>';
+  }
+  function saveLast(r){
+    try{
+      var rec = {
+        v:1, code:r.code, mode:r.mode, pcts:r.pcts.slice(), date:Date.now(),
+        top:(r.top || []).map(function(x){ return { q:x.q, ans:x.ans, lv:x.lv, pole:x.pole, poleName:x.poleName }; })
+      };
+      localStorage.setItem(LS_KEY, JSON.stringify(rec));
+    }catch(e){}
+    refreshRecent();
+  }
+  function loadLast(){
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(!raw) return null;
+      var rec = JSON.parse(raw);
+      if(!rec || !parseCode(rec.code) || !rec.pcts || rec.pcts.length !== 6) return null;
+      return rec;
+    }catch(e){ return null; }
+  }
+  function resultFromRecord(rec){
+    var p = parseCode(rec.code);
+    var letters = [p.base[0], p.base[1], p.base[2], p.base[3], p.d, p.r];
+    var axes = AXES.map(function(ax, i){
+      var pl = (typeof rec.pcts[i] === 'number') ? Math.max(0, Math.min(100, rec.pcts[i])) : 50;
+      return { id:ax.id, name:ax.name, left:ax.L.c, right:ax.R.c, pctLeft:pl, pctRight:100 - pl,
+        letter:letters[i], border:(pl >= 45 && pl <= 55) };
+    });
+    return { mode:rec.mode, code:p.code, axes:axes, pcts:axes.map(function(a){ return a.pctLeft; }),
+      top:rec.top || [], saved:true };
+  }
+  function openLastResult(){
+    var rec = loadLast();
+    if(!rec){ toast('저장된 결과가 없어요'); return; }
+    state.mode = rec.mode || 32;
+    state.result = resultFromRecord(rec);
+    renderResult();
+    show('result');
+  }
+
+  /* ---------- 검사 진행 ---------- */
+  function startQuiz(mode){
+    state.mode = mode;
+    state.qs = buildQuestions(mode);
+    state.answers = [];
+    for(var i=0;i<state.qs.length;i++) state.answers.push(null);
+    state.idx = 0;
+    state.result = null;
+    state.busy = false;
+    show('quiz');
+    renderQuestion(true);
+  }
+  function renderQuestion(animate){
+    var q = state.qs[state.idx], total = state.qs.length;
+    $('qNow').textContent = String(state.idx + 1);
+    $('qTotal').textContent = String(total);
+    $('qBar').style.width = Math.round((state.idx / total) * 100) + '%';
+    $('qTag').textContent = 'QUESTION ' + (state.idx + 1 < 10 ? '0' : '') + (state.idx + 1);
+    $('qText').textContent = q.t;
+    var cur = state.answers[state.idx];
+    var html = '';
+    for(var i=0;i<LIKERT.length;i++){
+      html += '<button type="button" class="ans-btn' + (cur === i ? ' sel' : '') + '" data-lv="' + i + '" data-i="' + i + '">' +
+        '<span class="pip"><i></i><i></i><i></i><i></i></span>' +
+        '<span>' + LIKERT[i].label + '</span>' +
+        '<span class="lv-dot"></span></button>';
+    }
+    $('answers').innerHTML = html;
+    $('quizBack').textContent = state.idx === 0 ? '← 처음으로' : '← 이전';
+    if(animate !== false){
+      var card = $('qCard');
+      card.classList.remove('q-anim');
+      void card.offsetWidth;
+      card.classList.add('q-anim');
+    }
+    window.scrollTo(0, 0);
+  }
+  function pick(i){
+    if(state.busy) return;
+    state.busy = true;
+    state.answers[state.idx] = i;
+    var btns = document.querySelectorAll('#answers .ans-btn');
+    for(var k=0;k<btns.length;k++){
+      btns[k].classList.toggle('sel', Number(btns[k].getAttribute('data-i')) === i);
+    }
+    setTimeout(function(){
+      state.busy = false;
+      if(state.idx < state.qs.length - 1){
+        state.idx++;
+        renderQuestion(true);
+      } else {
+        finishQuiz();
+      }
+    }, 170);
+  }
+  function finishQuiz(){
+    show('loading');
+    setTimeout(function(){
+      state.result = scoreAnswers(state.mode, state.answers, state.qs);
+      saveLast(state.result);
+      renderResult();
+      show('result');
+    }, 720);
+  }
+
+  /* ---------- 결과 화면 ---------- */
+  function compareHTML(myCode, otherCode){
+    var ci = compareInfo(myCode, otherCode);
+    if(!ci) return '';
+    var o = ci.other;
+    var html = '<div class="sec card compare-card">' +
+      '<div class="sec-h"><span class="no">VS</span><h3>친구와의 결 비교</h3></div>' +
+      '<div class="compare-head">' +
+        '<span class="av">' + avatarSVG(o, 68) + '</span>' +
+        '<div class="who"><div class="cc">' + o.code + '</div><div class="ct">' + esc(o.title) + ' · ‘' + esc(o.catch) + '’</div></div>' +
+      '</div>' +
+      '<span class="verdict">' + esc(ci.label) + ' · ' + esc(ci.desc) + '</span>' +
+      '<div class="compare-score"><b>' + ci.same + ' / ' + ci.total + '</b><span>개 축이 같은 방향 · ' + ci.pct + '% 일치</span></div>' +
+      '<div class="cmp-list">';
+    ci.lines.forEach(function(l){
+      html += '<div class="cmp-axis">' +
+        '<span class="pair"><span class="' + (l.same ? 'hit' : 'miss') + '">' + esc(l.mine) + '</span>·<span class="' + (l.same ? 'hit' : 'miss') + '">' + esc(l.theirs) + '</span></span>' +
+        '<p>' + esc(l.text) + '</p>' +
+        '<span class="res' + (l.same ? '' : ' diff') + '">' + (l.same ? '같음' : '다름') + '</span>' +
+      '</div>';
+    });
+    html += '</div>' +
+      '<p style="margin-top:12px;font-size:13px;color:var(--muted)">‘나와 비교 링크 복사’를 눌러 친구에게 보내면, 친구 화면에서도 같은 비교가 열려요.</p>' +
+    '</div>';
+    return html;
+  }
+
+  function renderResult(){
+    var r = state.result;
+    if(!r) return;
+    var t = getType(r.code);
+    var b = t.b, c = t.combo;
+    var root = $('resultRoot');
+    root.style.setProperty('--tc', t.color);
+    var codeHtml = r.code.split('-').map(esc).join('<span class="dash">–</span>');
+    var html = '';
+
+    /* 히어로 */
+    html += '<div class="card hero-card">' +
+      '<div class="avatar">' + avatarSVG(t, 136) + '</div>' +
+      '<div class="code-line">' + codeHtml + '</div>' +
+      '<h2 class="type-title">' + esc(t.title) + '</h2>' +
+      '<p class="catch">‘' + esc(t.catch) + '’</p>' +
+      '<div class="pill-row">' +
+        '<span class="pill tc">' + esc(c.label) + '</span>' +
+        t.keywords.map(function(k){ return '<span class="pill">' + esc(k) + '</span>'; }).join('') +
+      '</div>' +
+      '<p style="margin:14px 0 0;font-size:13.5px;color:var(--ink2)">' + esc(t.one) + '</p>' +
+    '</div>';
+
+    /* 공유 버튼 */
+    html += '<div class="action-grid">' +
+      '<button type="button" class="btn primary span2" data-act="card">결과 카드 저장 (PNG)</button>' +
+      '<button type="button" class="btn" data-act="link">나와 비교 링크 복사</button>' +
+      '<button type="button" class="btn" data-act="text">결과 텍스트 복사</button>' +
+    '</div>';
+
+    /* 친구 비교 */
+    if(state.compareCode) html += compareHTML(r.code, state.compareCode);
+
+    /* 6축 그래프 */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">6 AXES</span><h3>여섯 가지 결의 기울기</h3></div>' +
+      '<p style="font-size:13.8px;color:var(--muted);margin-bottom:8px">50%가 가운데예요. 한쪽으로 기울수록 그 결이 더 선명하고, <b style="color:var(--amber)">경계선</b> 배지는 45~55% 사이의 양다리 결이라는 뜻이에요.</p>' +
+      '<div class="axes-list">';
+    r.axes.forEach(function(a){
+      var ax = axisById(a.id);
+      html += '<div class="axis-row' + (a.border ? ' border' : '') + '">' +
+        '<div class="axis-top"><span class="ax-name">' + esc(ax.name) + ' · ' + ax.L.n + ' ' + ax.L.c + ' ↔ ' + ax.R.n + ' ' + ax.R.c + '</span>' +
+          (a.border ? '<span class="badge-border">경계선</span>' : '') + '</div>' +
+        '<div class="axis-top row2"><span class="l-txt">' + ax.L.c + ' <b>' + a.pctLeft + '%</b></span>' +
+          '<span class="r-txt"><b>' + a.pctRight + '%</b> ' + ax.R.c + '</span></div>' +
+        '<div class="axis-bar"><div class="fill" style="width:' + a.pctLeft + '%"></div><div class="mid"></div></div>' +
+      '</div>';
+    });
+    html += '</div></div>';
+
+    /* 01 기질 */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">01</span><h3>핵심 기질 & 내면의 결</h3></div>' +
+      '<div class="tone-box"><b>겉으로 보이는 모습</b><p>' + esc(b.outer) + '</p></div>' +
+      '<div class="tone-box alt"><b>진짜 속마음</b><p>' + esc(b.inner) + '</p></div>' +
+      '<div class="combo-line"><b>추진 에너지 · ' + esc(c.driveName) + '</b>' + esc(c.attack) + '</div>' +
+      '<div class="combo-line"><b>감정 온도 · ' + esc(c.reactName) + '</b>' + esc(c.heart) + '</div>' +
+    '</div>';
+
+    /* 02 일 */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">02</span><h3>일·협업 스타일</h3></div>' +
+      '<p>' + esc(b.work) + '</p>' +
+      '<h4>이런 강점이 있어요</h4>' + ulHTML(b.strengths) +
+      '<h4>주의할 함정</h4>' + ulHTML(b.traps, 'warn') +
+    '</div>';
+
+    /* 03 관계 */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">03</span><h3>관계·연애 스타일</h3></div>' +
+      '<p>' + esc(b.love) + '</p>' +
+      '<div class="combo-line"><b>' + esc(c.short) + '의 마음 표현</b>' + esc(c.love) + '</div>' +
+      '<h4>소통 팁</h4>' + ulHTML(b.loveTips, 'lav') +
+    '</div>';
+
+    /* 04 회복 */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">04</span><h3>스트레스 신호 & 회복법</h3></div>' +
+      '<h4 style="margin-top:4px">이런 신호가 올라와요</h4>' + ulHTML(b.signs, 'warn') +
+      '<h4>나만의 회복법</h4>' + ulHTML(b.recover) +
+      '<div class="combo-line"><b>회복 루틴 · ' + esc(c.short) + '</b>' + esc(c.recover) + '</div>' +
+    '</div>';
+
+    /* 05 사용설명서 */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">05</span><h3>나 사용설명서</h3></div>' +
+      '<div class="manual-grid">' +
+        '<div class="manual-box good"><h5>함께할 때 좋은 것</h5>' + ulHTML(b.good) + '</div>' +
+        '<div class="manual-box bad"><h5>피해야 할 것</h5>' + ulHTML(b.bad, 'warn') + '</div>' +
+      '</div>' +
+      '<div class="combo-line"><b>' + esc(c.label) + ' 한 줄 조언</b>' + esc(c.risk) + '</div>' +
+    '</div>';
+
+    /* 06 궁합 */
+    var cm = compatFor(r.code);
+    var comp = [
+      { role:'best', code:cm.best1 },
+      { role:'best', code:cm.best2 },
+      { role:'learn', code:cm.learn },
+      { role:'tune', code:cm.tune }
+    ];
+    html += '<div class="sec card"><div class="sec-h"><span class="no">06</span><h3>궁합 매칭</h3></div>' +
+      '<p>최고의 단짝 2, 서로 배우는 사이 1, 조율이 필요한 사이 1이에요. 카드를 누르면 그 유형 미리보기가 열려요.</p>' +
+      '<div class="compat-grid">';
+    comp.forEach(function(x){
+      var ot = getType(x.code);
+      html += '<button type="button" class="compat-card" data-code="' + x.code + '">' +
+        '<span class="role ' + x.role + '">' + COMPAT_ROLES[x.role].label + '</span>' +
+        '<span class="cinfo"><span class="cc">' + x.code + '</span><span class="ct">' + esc(ot.title) + '</span></span>' +
+        '<span class="arrow">›</span></button>';
+    });
+    html += '</div></div>';
+
+    /* 07 RECAP */
+    html += '<div class="sec card"><div class="sec-h"><span class="no">07</span><h3>결정적 응답 복기 · RECAP</h3></div>';
+    if(r.top && r.top.length){
+      html += '<p>‘매우 그렇다’ 또는 ‘전혀 아니다’로 강하게 답한 문항 중, 결과에 가장 크게 작용한 5개예요.</p>';
+      r.top.forEach(function(x, i){
+        html += '<div class="recap-item"><span class="recap-no">' + (i + 1) + '</span><div class="recap-body">' +
+          '<p class="recap-q">' + esc(x.q) + '</p>' +
+          '<div class="recap-meta"><span class="recap-ans' + (x.lv >= 3 ? ' neg' : '') + '">' + esc(x.ans) + '</span>' +
+          '<span class="recap-pole">' + esc(x.poleName) + ' ' + esc(x.pole) + ' 쪽</span></div>' +
+        '</div></div>';
+      });
+    } else {
+      html += '<p class="recap-empty">모든 문항에 ‘보통이다’로 답해 결정적 응답이 없어요. 조금 더 솔직하게 답하면 더 선명한 결을 볼 수 있어요.</p>';
+    }
+    html += '</div>';
+
+    html += '<div class="result-foot">' +
+      '<button type="button" class="btn ghost" data-act="restart">다시 검사</button>' +
+      '<button type="button" class="btn ghost" data-act="codex">64유형 도감</button>' +
+    '</div>' +
+    '<p class="foot-note">결64는 재미와 자기 이해를 돕기 위한 독자적 6축 모델이며, 공식 MBTI 검사나 전문 심리 진단이 아닙니다.</p>';
+
+    root.innerHTML = html;
+  }
+
+  /* ---------- 모달 ---------- */
+  function openModal(title, html){
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = html;
+    $('modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    var sheet = $('modal').querySelector('.modal-sheet');
+    if(sheet) sheet.scrollTop = 0;
+  }
+  function closeModal(){
+    $('modal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function openCodex(){
+    var html = '<p style="font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.6">16가지 기질 × 4가지 결 = 64유형. 카드를 누르면 유형 미리보기가 열려요.</p>';
+    BASE_ORDER.forEach(function(bc){
+      var b = BASE[bc];
+      html += '<div class="codex-group"><div class="codex-base"><span class="bc">' + bc + '</span><span class="bn">' + esc(b.base) + '</span></div>' +
+        '<div class="codex-variants">';
+      COMBO_KEYS.forEach(function(k){
+        var code = bc + '-' + k[0] + '-' + k[1];
+        html += '<button type="button" class="codex-btn" data-code="' + code + '">' +
+          '<span class="cb">' + k[0] + '·' + k[1] + '</span>' +
+          '<span class="cname">' + esc(b.titles[k]) + '</span></button>';
+      });
+      html += '</div></div>';
+    });
+    openModal('64유형 도감', html);
+  }
+  function openPreview(code){
+    var t = getType(code);
+    if(!t) return;
+    var b = t.b, c = t.combo;
+    var html = '<div class="preview-top">' + avatarSVG(t, 108) +
+      '<div class="pc">' + t.code.replace(/-/g, ' - ') + '</div>' +
+      '<div class="pt">' + esc(t.title) + '</div>' +
+      '<div class="pcatch">‘' + esc(t.catch) + '’</div>' +
+      '<div class="pill-row"><span class="pill tc" style="--tc:' + t.color + '">' + esc(c.label) + '</span>' +
+        t.keywords.map(function(k){ return '<span class="pill">' + esc(k) + '</span>'; }).join('') + '</div>' +
+    '</div>' +
+    '<div class="preview-sec"><h4>한 줄 소개</h4><p>' + esc(t.one) + '</p></div>' +
+    '<div class="preview-sec"><h4>겉으로 보이는 모습</h4><p>' + esc(b.outer) + '</p></div>' +
+    '<div class="preview-sec"><h4>진짜 속마음</h4><p>' + esc(b.inner) + '</p></div>' +
+    '<div class="preview-sec"><h4>함께할 때 좋은 것</h4>' + ulHTML(b.good) + '</div>' +
+    '<div class="preview-sec"><h4>피해야 할 것</h4>' + ulHTML(b.bad, 'warn') + '</div>' +
+    '<button type="button" class="btn sm ghost" data-back="codex" style="margin-top:16px">← 64유형 도감으로</button>';
+    openModal('유형 미리보기', html);
+  }
+
+  /* ---------- 복사 ---------- */
+  function shareURL(code){ return APP.shareBase + '?compare=' + encodeURIComponent(code); }
+  function resultText(r){
+    var t = getType(r.code);
+    var out = [];
+    out.push('결64 · ' + APP.tagline);
+    out.push('');
+    out.push('나의 결 : ' + r.code + ' — ' + t.title);
+    out.push('‘' + t.catch + '’');
+    out.push('한 줄 소개 : ' + t.one);
+    out.push('');
+    r.axes.forEach(function(a){
+      var ax = axisById(a.id);
+      out.push('· ' + ax.name + ' : ' + ax.L.c + ' ' + ax.L.n + ' ' + a.pctLeft + '% ↔ ' + ax.R.c + ' ' + ax.R.n + ' ' + a.pctRight + '%' + (a.border ? ' (경계선)' : ''));
+    });
+    out.push('');
+    out.push('키워드 : ' + t.keywords.join(', '));
+    out.push('');
+    out.push('나도 검사하기 : ' + APP.shareBase);
+    out.push('나와 궁합 비교하기 : ' + shareURL(r.code));
+    return out.join('\n');
+  }
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg || '복사했어요'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if(ok){ cb(); return; }
+    }catch(e){}
+    openModal('복사할 내용',
+      '<p style="font-size:13.5px;color:var(--muted);margin:0 0 8px;line-height:1.6">아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>' +
+      '<textarea class="share-box" id="shareBox" readonly>' + esc(text) + '</textarea>');
+    var box = document.getElementById('shareBox');
+    if(box){ box.focus(); box.select(); }
+  }
+
+  /* ---------- 결과 카드 PNG (순수 Canvas API · 1080×1350) ---------- */
+  function rr(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function hexA(hex, a){
+    var h = String(hex).replace('#', '');
+    if(h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function drawGlow(ctx, x, y, r, color, alpha){
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, hexA(color, alpha));
+    g.addColorStop(1, hexA(color, 0));
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  function wrapCanvasLines(ctx, text, maxW){
+    var words = String(text).split(' ');
+    var lines = [], cur = '';
+    for(var i=0;i<words.length;i++){
+      var test = cur ? cur + ' ' + words[i] : words[i];
+      if(ctx.measureText(test).width > maxW && cur){ lines.push(cur); cur = words[i]; }
+      else cur = test;
+    }
+    if(cur) lines.push(cur);
+    return lines;
+  }
+  function drawCardContent(ctx, t, r, img, W, H, F){
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0A0F1E'); bg.addColorStop(0.55, '#111A38'); bg.addColorStop(1, '#1C2452');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    drawGlow(ctx, 860, 120, 560, t.color, 0.42);
+    drawGlow(ctx, 140, 1180, 560, t.color2, 0.26);
+    drawGlow(ctx, 540, 300, 420, '#5FE3D0', 0.10);
+    ctx.save();
+    ctx.globalAlpha = 0.10; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(1010, 120, 260, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(40, 1260, 300, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 44px ' + F;
+    ctx.fillText('결64', 84, 104);
+    ctx.fillStyle = 'rgba(226,233,255,.62)'; ctx.font = '600 24px ' + F;
+    ctx.textAlign = 'right';
+    ctx.fillText('GYEOL 64 · 나를 읽는 64가지 결', W - 84, 100);
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(84, 138); ctx.lineTo(W - 84, 138); ctx.stroke();
+
+    if(img) ctx.drawImage(img, (W - 236) / 2, 160, 236, 236);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 94px ' + F;
+    try { ctx.letterSpacing = '8px'; } catch(e){}
+    ctx.fillText(r.code, W / 2 + 4, 486);
+    try { ctx.letterSpacing = '0px'; } catch(e){}
+
+    ctx.font = '800 52px ' + F;
+    var titleLines = wrapCanvasLines(ctx, t.title, W - 150);
+    if(titleLines.length > 2) titleLines = [titleLines[0], titleLines.slice(1).join(' ')];
+    var y = 560;
+    ctx.fillStyle = '#FFFFFF';
+    titleLines.forEach(function(line, i){ ctx.fillText(line, W / 2, y + i * 64); });
+    y += (titleLines.length - 1) * 64;
+
+    ctx.font = '600 32px ' + F;
+    ctx.fillStyle = t.color2;
+    var catchLines = wrapCanvasLines(ctx, '‘' + t.catch + '’', W - 190);
+    var cy = y + 62;
+    catchLines.slice(0, 2).forEach(function(line, i){ ctx.fillText(line, W / 2, cy + i * 42); });
+    cy += (Math.min(catchLines.length, 2) - 1) * 42;
+
+    ctx.font = '600 25px ' + F;
+    ctx.fillStyle = 'rgba(226,233,255,.66)';
+    ctx.fillText(t.keywords.join('  ·  '), W / 2, cy + 52);
+
+    var barTop = Math.max(cy + 108, 764);
+    var rowH = 60, barX = 92, barW = W - barX * 2;
+    r.axes.forEach(function(a, i){
+      var ax = axisById(a.id);
+      var yy = barTop + i * rowH;
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 26px ' + F;
+      ctx.fillText(ax.L.c + ' ' + a.pctLeft + '%', barX, yy + 16);
+      ctx.fillStyle = 'rgba(226,233,255,.62)'; ctx.font = '600 20px ' + F;
+      ctx.fillText(ax.L.n, barX + 100, yy + 15);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 26px ' + F;
+      ctx.fillText(a.pctRight + '% ' + ax.R.c, barX + barW, yy + 16);
+      ctx.fillStyle = 'rgba(226,233,255,.62)'; ctx.font = '600 20px ' + F;
+      ctx.fillText(ax.R.n, barX + barW - 100, yy + 15);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(226,233,255,.52)'; ctx.font = '600 21px ' + F;
+      ctx.fillText(ax.name, W / 2, yy + 15);
+
+      rr(ctx, barX, yy + 27, barW, 14, 7); ctx.fillStyle = 'rgba(255,255,255,.13)'; ctx.fill();
+      var fw = Math.max(14, barW * a.pctLeft / 100);
+      var fg = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      fg.addColorStop(0, '#2DD4BF'); fg.addColorStop(1, '#A78BFA');
+      rr(ctx, barX, yy + 27, fw, 14, 7); ctx.fillStyle = fg; ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)';
+      ctx.fillRect(barX + barW / 2 - 1, yy + 24, 2, 20);
+      if(a.border){
+        ctx.font = '700 17px ' + F; ctx.fillStyle = '#F2B45C'; ctx.textAlign = 'center';
+        ctx.fillText('경계선', W / 2, yy + 55);
+      }
+    });
+
+    var fy = H - 74;
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(84, fy - 44); ctx.lineTo(W - 84, fy - 44); ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(226,233,255,.72)'; ctx.font = '600 23px ' + F;
+    ctx.fillText('나를 읽는 64가지 결 — 결64', 84, fy);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(226,233,255,.48)'; ctx.font = '500 19px ' + F;
+    ctx.fillText('ssnantz5aa.github.io/grace-player/mbti-64', W - 84, fy);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(226,233,255,.4)'; ctx.font = '500 18px ' + F;
+    ctx.fillText('재미와 자기 이해를 위한 독자적 6축 모델 · 공식 MBTI 검사가 아닙니다', W / 2, fy + 36);
+  }
+  function buildCardCanvas(r){
+    return new Promise(function(resolve){
+      var t = getType(r.code);
+      var W = 1080, H = 1350;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      var F = "'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif";
+      var svg = avatarSVG(t, 236);
+      var img = new Image();
+      var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      var imgReady = new Promise(function(res){ img.onload = res; img.onerror = res; });
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      Promise.all([fontsReady, imgReady]).then(function(){
+        try { drawCardContent(ctx, t, r, img, W, H, F); } catch(e){}
+        resolve(cv);
+      });
+    });
+  }
+  function generateCard(){
+    if(!state.result) return;
+    var r = state.result;
+    toast('결과 카드를 만드는 중…');
+    buildCardCanvas(r).then(function(cv){
+      var url;
+      try { url = cv.toDataURL('image/png'); }
+      catch(e){ toast('카드를 만들지 못했어요'); return; }
+      state.cardUrl = url;
+      var name = '결64_' + r.code + '.png';
+      openModal('결과 카드 저장',
+        '<div class="card-preview">' +
+          '<img src="' + url + '" alt="결64 결과 카드">' +
+          '<p>1080×1350 · 인스타 스토리와 피드에 딱 맞는 크기예요.<br>버튼을 누르면 이미지로 저장돼요. 모바일에서는 이미지를 길게 눌러 저장할 수도 있어요.</p>' +
+          '<a class="btn primary" id="cardSave" href="' + url + '" download="' + name + '">이미지로 저장하기</a>' +
+        '</div>');
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindEvents(){
+    $('brandBtn').addEventListener('click', goHome);
+    $('codexBtnTop').addEventListener('click', openCodex);
+    $('codexBtn').addEventListener('click', openCodex);
+    $('start32').addEventListener('click', function(){ startQuiz(32); });
+    $('start64').addEventListener('click', function(){ startQuiz(64); });
+    $('recentBtn').addEventListener('click', openLastResult);
+    $('quizBack').addEventListener('click', function(){
+      if(state.idx > 0){ state.idx--; renderQuestion(true); }
+      else goHome();
+    });
+    $('answers').addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.ans-btn') : null;
+      if(b) pick(Number(b.getAttribute('data-i')));
+    });
+    $('modalClose').addEventListener('click', closeModal);
+    $('modalBackdrop').addEventListener('click', closeModal);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !$('modal').hidden) closeModal();
+    });
+    $('modalBody').addEventListener('click', function(e){
+      var back = e.target.closest ? e.target.closest('[data-back="codex"]') : null;
+      if(back){ openCodex(); return; }
+      var cb = e.target.closest ? e.target.closest('.codex-btn') : null;
+      if(cb){ openPreview(cb.getAttribute('data-code')); return; }
+    });
+    $('resultRoot').addEventListener('click', function(e){
+      var actEl = e.target.closest ? e.target.closest('[data-act]') : null;
+      if(actEl){
+        var act = actEl.getAttribute('data-act');
+        if(act === 'card') generateCard();
+        else if(act === 'link') copyText(shareURL(state.result.code), '비교 링크를 복사했어요');
+        else if(act === 'text') copyText(resultText(state.result), '결과 텍스트를 복사했어요');
+        else if(act === 'restart') startQuiz(state.mode || 64);
+        else if(act === 'codex') openCodex();
+        return;
+      }
+      var cc = e.target.closest ? e.target.closest('.compat-card') : null;
+      if(cc) openPreview(cc.getAttribute('data-code'));
+    });
+  }
+
+  function init(){
+    $('brandMarkBig').innerHTML = brandMarkSVG(84);
+    $('brandMarkSm').innerHTML = brandMarkSVG(30);
+    renderAxisGrid();
+    var cmp = parseCompareFromURL();
+    state.compareCode = cmp ? cmp.code : null;
+    renderCompareBanner();
+    refreshRecent();
+    bindEvents();
+    show('landing');
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
